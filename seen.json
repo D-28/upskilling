@@ -176,6 +176,14 @@
       "title_hash": "08e496757396",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "4fb8ef7a2b51": {
+      "canonical_url": "https://simonwillison.net/2026/Nov/27/datasette-mcp",
+      "content_hash": "",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-11-28T20:49:00.466259+00:00",
+      "title_hash": "239efddc3899",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "5020bac089b7": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.5",
       "content_hash": "",
@@ -320,6 +328,14 @@
       "title_hash": "d4876add9ee8",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "82d791fb8b44": {
+      "canonical_url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-11-28T20:49:00.466259+00:00",
+      "title_hash": "02a409d6359e",
+      "verdict": "DROP:5"
+    },
     "82fe289fe466": {
       "canonical_url": "https://openai.com/business/learn/codex-security-plugin-demo",
       "content_hash": "9abe6cb39035",
@@ -447,6 +463,14 @@
       "first_seen_at": "2026-11-25T22:16:45.346467+00:00",
       "title_hash": "3dbf2345ae69",
       "verdict": "MODEL_RELEASE_FLUFF"
+    },
+    "9e4ae7f8dcf4": {
+      "canonical_url": "https://simonwillison.net/2026/Nov/27/datasette-charts",
+      "content_hash": "9da413743370",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-11-28T20:49:00.466259+00:00",
+      "title_hash": "0643ad1ccc1c",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "9e90f9c09471": {
       "canonical_url": "https://github.com/gulivan/worker755",
@@ -576,6 +600,14 @@
       "title_hash": "c78249daf6b2",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "e9d4642a1f7c": {
+      "canonical_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations",
+      "content_hash": "d698482d128d",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-11-28T20:49:00.466259+00:00",
+      "title_hash": "c49eba63b183",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "efe8350e6f16": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.1",
       "content_hash": "",
@@ -618,5 +650,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-11-27T21:52:30.929789+00:00"
+  "updated_at": "2026-11-28T20:49:00.466259+00:00"
 }
