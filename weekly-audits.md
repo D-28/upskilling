@@ -78,3 +78,15 @@ Append-only log of Stage 3 (`gemini-4-neon`, `HIGH`) systemic coherence decision
 - **Agent-Native CLI Contract: Self-Describing, Dry-Run, and Context-Minimal Tooling** (`9ea07726f1a3`) -> `playbooks/programmatic-tooling-mcp.md, playbooks/harness-loop-graph.md, templates/AGENTS.md.template`
 
 ---
+
+<!-- radar-audit: 2026-W48 run_at: 2026-11-29T03:34:44.638905+00:00 -->
+## 2026-W48 — `REJECT_ALL` (2026-11-29)
+
+- **Run Timestamp:** `2026-11-29T03:34:44.638905+00:00` · **Mode:** `observe` · **Route:** `fast-lane`
+- **Executive Summary:** Reject the candidate listicle because it adds low-leverage plugin bloat and triggers all six Systemic Poisons. Existing playbooks already cover verification, browser testing, planning, and base-branch diff review. No repository updates or syntheses pass the Coherence Gate.
+
+| Item ID | Title | Verdict | Systemic Poisons | Related IDs | Affected Files | Rationale |
+|---|---|---|---|---|---|---|
+| `4366fb937401` | yurshev on X: "10 Claude Code plugins I’d install on day one" / X | `REJECT_ENTROPY` | `attention_budget_poison, prompt_wish_poison, verification_weakening_poison, orchestration_tax_poison, cache_smart_zone_poison, cross_file_disharmony` | `-` | `playbooks/harness-loop-graph.md, playbooks/verification-engineering.md, playbooks/model-effort-economics.md, playbooks/programmatic-tooling-mcp.md, skills/diff-review/SKILL.md, skills/verify/SKILL.md` | This viral listicle promotes installing ten plugins on day one, bloating the harness and attention budget. Stacked confidence-scoring reviewers violate base-branch REVIEW.md walls and undo-price gating. Auto-reloading prior sessions weakens Smart Zone resets. Manual script inspection replaces enforced Harness Walls with a prompt wish. Existing skills already cover planning, browser verification, and diff review. |
+
+---
