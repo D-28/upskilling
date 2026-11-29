@@ -208,6 +208,14 @@
       "title_hash": "8f955b1d1b05",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "5e3b6c9f20fc": {
+      "canonical_url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-11-29T21:13:26.589376+00:00",
+      "title_hash": "f9ad88073ad0",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "5e8eba5b15ac": {
       "canonical_url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points",
       "content_hash": "206952115e4a",
@@ -650,5 +658,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-11-28T20:49:00.466259+00:00"
+  "updated_at": "2026-11-29T21:13:26.589376+00:00"
 }
