@@ -215,11 +215,21 @@ _ONE_OFF_ARTIFACT_HOSTS = frozenset(
         "youtube.com",
         "m.youtube.com",
         "youtu.be",
+        "youtube-nocookie.com",
+        "music.youtube.com",
         "x.com",
         "twitter.com",
         "mobile.twitter.com",
     }
 )
+_YOUTUBE_VIDEO_HOSTS = frozenset(
+    {"youtube.com", "m.youtube.com", "youtu.be", "youtube-nocookie.com"}
+)
+_YOUTUBE_ALL_HOSTS = _YOUTUBE_VIDEO_HOSTS | frozenset({"music.youtube.com"})
+_YT_VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
+_YT_CHANNEL_ID_RE = re.compile(r"^UC[A-Za-z0-9_-]{22}$")
+_YT_CHANNEL_ID_LOWER_RE = re.compile(r"^uc[a-z0-9_-]{22}$")
+_YT_HANDLE_RE = re.compile(r"^@[A-Za-z0-9._-]{1,64}$")
 _UNSCOPED_SHARED_HOSTS = frozenset({"medium.com", "substack.com", "dev.to"})
 _MARKDOWN_DOC_EXTENSIONS = frozenset({".md", ".markdown", ".mdx", ".txt"})
 _FEED_MIME_TYPES = frozenset(
@@ -390,9 +400,101 @@ def _encode_markdown_unsafe_chars(text: str) -> str:
     return _UNSAFE_URL_CHARS_RE.sub(lambda m: quote(m.group(0), safe=""), text)
 
 
+def is_youtube_host(url: str) -> bool:
+    """Return True if `url` points to a YouTube host (including `youtu.be` and `music.youtube.com`)."""
+    return extract_domain(url) in _YOUTUBE_ALL_HOSTS
+
+
+def extract_youtube_video_id(url: str) -> str | None:
+    """Extract a case-preserved 11-char Base64url YouTube video ID from public video URLs.
+
+    Supports `youtube.com/watch?v=`, `m.youtube.com/watch?v=`, `youtu.be/`, `live/`,
+    `shorts/`, `embed/`, `youtube-nocookie.com/embed/`, and `v/`. Rejects `music.youtube.com`,
+    non-HTTPS URLs, non-standard ports, userinfo, and non-video YouTube paths.
+    """
+    raw = url.strip()
+    if not raw:
+        return None
+    parsed = urlparse(raw)
+    if parsed.scheme.lower() != "https":
+        return None
+    if parsed.username or parsed.password:
+        return None
+    try:
+        port = parsed.port
+    except ValueError:
+        return None
+    if port not in (None, 443):
+        return None
+
+    host = extract_domain(raw)
+    if host not in _YOUTUBE_VIDEO_HOSTS:
+        return None
+
+    segs = [s for s in (parsed.path or "").split("/") if s]
+    candidate = ""
+    if host == "youtu.be":
+        if len(segs) == 1:
+            candidate = segs[0]
+    elif host == "youtube-nocookie.com":
+        if len(segs) == 2 and segs[0].lower() == "embed":
+            candidate = segs[1]
+    elif host in ("youtube.com", "m.youtube.com"):
+        if len(segs) == 1 and segs[0].lower() == "watch":
+            for k, v in parse_qsl(parsed.query, keep_blank_values=False):
+                if k == "v" and v:
+                    candidate = v
+                    break
+        elif len(segs) == 2 and segs[0].lower() in ("live", "shorts", "embed", "v"):
+            candidate = segs[1]
+
+    if candidate and _YT_VIDEO_ID_RE.fullmatch(candidate):
+        return candidate
+    return None
+
+
+def extract_youtube_channel_feed_url(url_or_channel_id: str) -> str:
+    """Return a case-preserved YouTube channel Atom URL when a valid `UC...` channel ID is present."""
+    raw = url_or_channel_id.strip()
+    if not raw:
+        return ""
+    if _YT_CHANNEL_ID_RE.fullmatch(raw):
+        return f"https://www.youtube.com/feeds/videos.xml?channel_id={raw}"
+    parsed = urlparse(raw)
+    if parsed.scheme.lower() != "https":
+        return ""
+    host = extract_domain(raw)
+    if host not in ("youtube.com", "m.youtube.com"):
+        return ""
+    segs = [s for s in (parsed.path or "").split("/") if s]
+    if len(segs) >= 2 and segs[0].lower() == "channel" and _YT_CHANNEL_ID_RE.fullmatch(segs[1]):
+        return f"https://www.youtube.com/feeds/videos.xml?channel_id={segs[1]}"
+    if len(segs) >= 2 and segs[0].lower() == "feeds" and segs[1].lower() == "videos.xml":
+        for k, v in parse_qsl(parsed.query, keep_blank_values=False):
+            if k == "channel_id" and _YT_CHANNEL_ID_RE.fullmatch(v):
+                return f"https://www.youtube.com/feeds/videos.xml?channel_id={v}"
+    return ""
+
+
+def _is_scoped_youtube_source_key(source_key: str) -> bool:
+    """Return True for lowercase YouTube channel keys (`youtube.com/@...`, `youtube.com/channel/uc...`)."""
+    norm = normalize_source_key(source_key)
+    if norm.startswith("youtube.com/@"):
+        handle = norm.removeprefix("youtube.com/")
+        return bool(_YT_HANDLE_RE.fullmatch(handle))
+    if norm.startswith("youtube.com/channel/"):
+        cid = norm.removeprefix("youtube.com/channel/")
+        return bool(_YT_CHANNEL_ID_LOWER_RE.fullmatch(cid))
+    return False
+
+
 def canonicalize_url(url: str) -> str:
     """Normalize a URL deterministically so cross-posted links dedupe and never break Markdown."""
     raw = url.strip()
+    yt_video_id = extract_youtube_video_id(raw)
+    if yt_video_id is not None:
+        return f"https://www.youtube.com/watch?v={yt_video_id}"
+
     parsed = urlparse(raw)
     scheme = parsed.scheme.lower() or "https"
     hostname = (parsed.hostname or "").lower().rstrip(".")
@@ -456,7 +558,8 @@ def extract_source_key(url: str) -> str:
     """Extract canonical scoped source key from any URL ($0 LLM, 0 HTTP).
 
     Scopes shared hosts (`github.com`, `raw.githubusercontent.com`, `gist.github.com`,
-    `x.com`/`twitter.com`, `medium.com`, `substack.com`, `dev.to`) to owner/repo or author.
+    `x.com`/`twitter.com`, `youtube.com`, `medium.com`, `substack.com`, `dev.to`) to
+    owner/repo, channel, or author.
     """
     raw = url.strip()
     parsed = urlparse(raw)
@@ -483,6 +586,20 @@ def extract_source_key(url: str) -> str:
             if handle and handle not in _X_RESERVED_PATHS:
                 return f"x.com/@{handle}"
         return "x.com"
+
+    if host in ("youtube.com", "m.youtube.com"):
+        if len(segs) >= 1 and _YT_HANDLE_RE.fullmatch(segs[0]):
+            return f"youtube.com/{segs[0].lower()}"
+        if len(segs) >= 2 and segs[0].lower() == "channel" and _YT_CHANNEL_ID_RE.fullmatch(segs[1]):
+            return f"youtube.com/channel/{segs[1].lower()}"
+        if len(segs) >= 2 and segs[0].lower() == "feeds" and segs[1].lower() == "videos.xml":
+            for k, v in parse_qsl(parsed.query, keep_blank_values=False):
+                if k == "channel_id" and _YT_CHANNEL_ID_RE.fullmatch(v):
+                    return f"youtube.com/channel/{v.lower()}"
+        return "youtube.com"
+
+    if host in ("youtu.be", "youtube-nocookie.com"):
+        return "youtube.com"
 
     if host == "medium.com":
         if len(segs) >= 1 and segs[0].startswith("@") and len(segs[0]) > 1:
@@ -526,6 +643,11 @@ def classify_source(url: str) -> SourceClass:
             return "serial_publisher"
         return "one_off_artifact"
 
+    if host in ("youtube.com", "m.youtube.com"):
+        if _is_scoped_youtube_source_key(extract_source_key(raw)):
+            return "serial_publisher"
+        return "one_off_artifact"
+
     if host in _ONE_OFF_ARTIFACT_HOSTS:
         return "one_off_artifact"
 
@@ -536,14 +658,47 @@ def classify_source(url: str) -> SourceClass:
 
 
 def classify_source_key(source_key: str, canonical_url: str = "") -> SourceClass:
-    """Classify a source key, preferring full `canonical_url` when available."""
-    if canonical_url:
-        return classify_source(canonical_url)
+    """Classify a source key, preserving scoped YouTube channel keys over bare watch URLs."""
     norm = normalize_source_key(source_key)
+    if canonical_url:
+        if _is_scoped_youtube_source_key(norm) and extract_source_key(canonical_url) == "youtube.com":
+            return "serial_publisher"
+        return classify_source(canonical_url)
+    if _is_scoped_youtube_source_key(norm):
+        return "serial_publisher"
     host = norm.split("/", 1)[0]
     if host == "github.com" or host in _ONE_OFF_ARTIFACT_HOSTS or norm in _UNSCOPED_SHARED_HOSTS:
         return "one_off_artifact"
     return "serial_publisher"
+
+
+def _is_youtube_metadata_endpoint(url: str) -> bool:
+    """Return True for non-HTML YouTube metadata/feed endpoints (`/oembed`, `/feeds/videos.xml`)."""
+    parsed = urlparse(url.strip())
+    host = extract_domain(url)
+    if host not in ("youtube.com", "m.youtube.com"):
+        return False
+    path = (parsed.path or "").rstrip("/").lower()
+    return path in ("/oembed", "/feeds/videos.xml")
+
+
+def resolve_candidate_source(canonical_url: str, domain: str = "") -> tuple[str, SourceClass]:
+    """Resolve `(source_key, source_class)` preferring a scoped same-host `domain` over an unscoped URL host."""
+    norm_domain = normalize_source_key(domain)
+    url_key = extract_source_key(canonical_url) if canonical_url else ""
+    if norm_domain and not url_key:
+        return norm_domain, classify_source_key(norm_domain)
+    if (
+        norm_domain
+        and url_key
+        and "/" not in url_key
+        and norm_domain.startswith(f"{url_key}/")
+        and (url_key != "youtube.com" or _is_scoped_youtube_source_key(norm_domain))
+    ):
+        return norm_domain, classify_source_key(norm_domain)
+    if url_key:
+        return url_key, classify_source(canonical_url)
+    return "", "one_off_artifact"
 
 
 def resolve_feed_hint(source_key: str, discovered_feed_url: str = "") -> str:
@@ -653,6 +808,7 @@ def safe_http_get(
     max_bytes: int = MAX_HTTP_BYTES,
     max_redirects: int = MAX_HTTP_REDIRECTS,
     resolver: Callable[[str], list[str]] | None = None,
+    stop_on_youtube_redirect: bool = False,
 ) -> tuple[str, bytes]:
     """Fetch a public HTTPS URL with per-hop SSRF validation, peer-IP check, and byte caps."""
     current_url = validate_public_https_url(url, resolver=resolver)
@@ -682,6 +838,12 @@ def safe_http_get(
                     raise
                 next_url = urljoin(current_url, location)
                 current_url = validate_public_https_url(next_url, resolver=resolver)
+                if (
+                    stop_on_youtube_redirect
+                    and is_youtube_host(current_url)
+                    and not _is_youtube_metadata_endpoint(current_url)
+                ):
+                    return current_url, b""
                 continue
             raise
     raise SSRFError(f"Exceeded max redirects ({max_redirects}) fetching {url}")
@@ -702,16 +864,54 @@ def _child_text(elem: ET.Element, *names: str) -> str:
 def _extract_atom_entry(entry: ET.Element) -> dict[str, str] | None:
     title = _child_text(entry, "title")
     link = ""
+    author_uri = ""
+    media_description = ""
+    media_views = ""
     for child in entry:
-        if _local_tag(child.tag) == "link":
+        tag = _local_tag(child.tag)
+        if tag == "link":
             href = child.attrib.get("href", "").strip()
             rel = child.attrib.get("rel", "alternate").lower()
             if href and (rel == "alternate" or not link):
                 link = href
+        elif tag == "author" and not author_uri:
+            author_uri = _child_text(child, "uri")
+        elif tag == "group":
+            if not media_description:
+                media_description = _child_text(child, "description")
+            if not media_views:
+                for sub in child:
+                    if _local_tag(sub.tag) == "community":
+                        for stat in sub:
+                            if _local_tag(stat.tag) == "statistics":
+                                raw_views = stat.attrib.get("views", "").strip()
+                                if raw_views:
+                                    media_views = raw_views
+                                    break
+    yt_video_id = _child_text(entry, "videoid")
+    if (
+        yt_video_id
+        and _YT_VIDEO_ID_RE.fullmatch(yt_video_id)
+        and (not link or extract_domain(link) in _YOUTUBE_VIDEO_HOSTS)
+    ):
+        link = f"https://www.youtube.com/watch?v={yt_video_id}"
+    yt_channel_id = _child_text(entry, "channelid")
     published = _child_text(entry, "published", "updated")
-    content = _child_text(entry, "content", "summary")
+    content = _child_text(entry, "content", "summary") or media_description
     if title or link:
-        return {"title": title, "url": link, "published_at": published, "raw_body": content}
+        result: dict[str, str] = {
+            "title": title,
+            "url": link,
+            "published_at": published,
+            "raw_body": content,
+        }
+        if yt_channel_id:
+            result["yt_channel_id"] = yt_channel_id
+        if author_uri:
+            result["author_uri"] = author_uri
+        if media_views:
+            result["media_views"] = media_views
+        return result
     return None
 
 
@@ -887,12 +1087,22 @@ def fetch_candidates(
             if not raw_url.startswith("https://"):
                 summary.filtered_count += 1
                 continue
+            if is_youtube_host(raw_url) and extract_youtube_video_id(raw_url) is None:
+                summary.filtered_count += 1
+                continue
             canonical = canonicalize_url(raw_url)
+            yt_video_id = extract_youtube_video_id(canonical)
             item_id = make_item_id(canonical)
             title = sanitize_single_line(entry.get("title", ""), max_chars=240)
             if not title:
                 summary.filtered_count += 1
                 continue
+
+            if yt_video_id is not None:
+                raw_views = entry.get("media_views", "").strip()
+                if raw_views.isdigit() and int(raw_views) == 0:
+                    summary.filtered_count += 1
+                    continue
 
             if feed.filter_prereleases and is_prerelease_version(title, raw_url):
                 summary.filtered_count += 1
@@ -938,22 +1148,58 @@ def fetch_candidates(
                 summary.filtered_count += 1
                 continue
 
-            title_hash = normalize_title_hash(title)
-            content_hash = make_content_hash(body_text) if len(body_text) >= 120 else ""
+            if yt_video_id is not None:
+                # Stage 0 ID-only dedupe for YouTube: generic titles ("Opening Keynote")
+                # and boilerplate descriptions must not collide across distinct videos.
+                if item_id in seen.items or canonical in seen_urls:
+                    summary.filtered_count += 1
+                    continue
+                seen_urls.add(canonical)
+                title_hash = ""
+                content_hash = ""
+                domain = "youtube.com"
+                discovered_feed_url = ""
+                raw_channel_id = entry.get("yt_channel_id", "").strip()
+                raw_author_uri = entry.get("author_uri", "").strip()
+                if _YT_CHANNEL_ID_RE.fullmatch(raw_channel_id):
+                    domain = f"youtube.com/channel/{raw_channel_id.lower()}"
+                    discovered_feed_url = extract_youtube_channel_feed_url(raw_channel_id)
+                elif raw_author_uri:
+                    parsed_author = urlparse(raw_author_uri)
+                    author_host = (parsed_author.hostname or "").lower().rstrip(".")
+                    if (
+                        parsed_author.scheme.lower() == "https"
+                        and author_host in ("youtube.com", "www.youtube.com")
+                    ):
+                        author_key = extract_source_key(raw_author_uri)
+                        if _is_scoped_youtube_source_key(author_key):
+                            domain = author_key
+                            discovered_feed_url = extract_youtube_channel_feed_url(raw_author_uri)
+                enrichment_status = "not_needed"
+            else:
+                title_hash = normalize_title_hash(title)
+                content_hash = make_content_hash(body_text) if len(body_text) >= 120 else ""
 
-            if (
-                item_id in seen.items
-                or canonical in seen_urls
-                or title_hash in seen_title_hashes
-                or (content_hash and content_hash in seen_content_hashes)
-            ):
-                summary.filtered_count += 1
-                continue
+                if (
+                    item_id in seen.items
+                    or canonical in seen_urls
+                    or title_hash in seen_title_hashes
+                    or (content_hash and content_hash in seen_content_hashes)
+                ):
+                    summary.filtered_count += 1
+                    continue
 
-            seen_urls.add(canonical)
-            seen_title_hashes.add(title_hash)
-            if content_hash:
-                seen_content_hashes.add(content_hash)
+                seen_urls.add(canonical)
+                seen_title_hashes.add(title_hash)
+                if content_hash:
+                    seen_content_hashes.add(content_hash)
+                domain = extract_source_key(canonical)
+                discovered_feed_url = ""
+                enrichment_status = (
+                    "feed_sufficient"
+                    if len(body_text) >= SHORT_BODY_ENRICH_THRESHOLD
+                    else "not_needed"
+                )
 
             excerpt = body_text[:MAX_STAGE1_EXCERPT_CHARS]
             candidate = CandidateItem(
@@ -963,17 +1209,14 @@ def fetch_candidates(
                 title=title,
                 url=raw_url,
                 canonical_url=canonical,
-                domain=extract_source_key(canonical),
+                domain=domain,
                 published_at=pub_dt.isoformat() if pub_dt else None,
                 excerpt=excerpt,
                 body=body_text,
                 title_hash=title_hash,
                 content_hash=content_hash,
-                enrichment_status=(
-                    "feed_sufficient"
-                    if len(body_text) >= SHORT_BODY_ENRICH_THRESHOLD
-                    else "not_needed"
-                ),
+                enrichment_status=enrichment_status,
+                discovered_feed_url=discovered_feed_url,
             )
             candidates.append(candidate)
             summary.new_count += 1
@@ -1267,6 +1510,61 @@ def _try_fetch_github_blob_raw(
     return title, cleaned
 
 
+def fetch_youtube_oembed_metadata(
+    canonical_video_url: str,
+    *,
+    getter: Callable[[str], tuple[str, bytes]],
+    use_live_dns: bool,
+) -> tuple[str, str, str, int]:
+    """Best-effort metadata-only query to `www.youtube.com/oembed`.
+
+    Returns `(title, channel_source_key, discovered_feed_url, http_status)`.
+    Never fails closed on HTTP 401/403/404/429/5xx or malformed JSON; propagates `SSRFError`.
+    """
+    oembed_url = (
+        f"https://www.youtube.com/oembed?{urlencode({'url': canonical_video_url, 'format': 'json'})}"
+    )
+    _validate_fast_lane_ssrf(oembed_url, use_live_dns=use_live_dns)
+    try:
+        final_u, raw_b = getter(oembed_url)
+        _validate_fast_lane_ssrf(final_u, use_live_dns=use_live_dns)
+    except SSRFError:
+        raise
+    except urllib.error.HTTPError as exc:
+        return "", "", "", int(exc.code)
+    except Exception:  # noqa: BLE001
+        return "", "", "", 0
+
+    try:
+        payload = json.loads(raw_b.decode("utf-8", errors="replace"))
+    except ValueError:
+        return "", "", "", 200
+    if not isinstance(payload, dict):
+        return "", "", "", 200
+
+    title = sanitize_single_line(str(payload.get("title") or ""), max_chars=240)
+    channel_key = ""
+    discovered_feed = ""
+    author_url = str(payload.get("author_url") or "").strip()
+    if author_url:
+        parsed_author = urlparse(author_url)
+        author_host = (parsed_author.hostname or "").lower().rstrip(".")
+        try:
+            author_port = parsed_author.port
+        except ValueError:
+            author_port = -1
+        if (
+            parsed_author.scheme.lower() == "https"
+            and author_port in (None, 443)
+            and author_host in ("youtube.com", "www.youtube.com")
+        ):
+            cand_key = extract_source_key(author_url)
+            if _is_scoped_youtube_source_key(cand_key):
+                channel_key = cand_key
+                discovered_feed = extract_youtube_channel_feed_url(author_url)
+    return title, channel_key, discovered_feed, 200
+
+
 def _make_fast_lane_item(
     *,
     original_url: str,
@@ -1294,6 +1592,35 @@ def _make_fast_lane_item(
     )
 
 
+def _make_youtube_fast_lane_item(
+    *,
+    original_url: str,
+    canonical_url: str,
+    title: str = "",
+    channel_key: str = "",
+    discovered_feed_url: str = "",
+) -> CandidateItem:
+    yt_id = extract_youtube_video_id(canonical_url) or ""
+    resolved_title = sanitize_single_line(title, max_chars=240) or f"YouTube Video ({yt_id})"
+    resolved_domain = channel_key if _is_scoped_youtube_source_key(channel_key) else "youtube.com"
+    return CandidateItem(
+        item_id=make_item_id(canonical_url),
+        feed_id="fast-lane",
+        feed_name="Manual Fast-Lane",
+        title=resolved_title,
+        url=original_url,
+        canonical_url=canonical_url,
+        domain=resolved_domain,
+        published_at=datetime.now(UTC).isoformat(),
+        excerpt="",
+        body="",
+        title_hash="",
+        content_hash="",
+        enrichment_status="not_needed",
+        discovered_feed_url=discovered_feed_url,
+    )
+
+
 def build_fast_lane_candidate(
     url: str,
     *,
@@ -1303,13 +1630,16 @@ def build_fast_lane_candidate(
     """Create a validated CandidateItem from an owner-supplied URL with SSRF-safe Plan B resolution.
 
     Plan B resolution sequence for thin/stub pages:
-    1. For GitHub `blob/` URLs, attempt clean raw text via `raw.githubusercontent.com` first
+    1. For YouTube URLs (including shortener redirects), bypass watch-page HTML GETs, fail closed
+       pre-LLM on non-video YouTube paths (`music.youtube.com`, playlists, channels), and fetch
+       best-effort metadata via `www.youtube.com/oembed`.
+    2. For GitHub `blob/` URLs, attempt clean raw text via `raw.githubusercontent.com` first
        (preserving the `github.com` canonical URL and falling back to HTML only on fetch/binary error).
-    2. Follow SSRF-validated `og:url`, `<link rel="canonical">`, or external article links.
-    3. For `x.com` / `twitter.com` status URLs (including redirects), query
+    3. Follow SSRF-validated `og:url`, `<link rel="canonical">`, or external article links.
+    4. For `x.com` / `twitter.com` status URLs (including redirects), query
        `publish.twitter.com/oembed` and follow any embedded external blog links or extract full
        oEmbed text.
-    4. Enforce the fail-closed content-sufficiency gate (`>= 600` chars AND `>= 100` words,
+    5. Enforce the fail-closed content-sufficiency gate (`>= 600` chars AND `>= 100` words,
        no login/paywall/CAPTCHA/JS wall) before any LLM call, raising `FetchIncompleteError`.
     """
     use_live_dns = http_get is None
@@ -1317,8 +1647,34 @@ def build_fast_lane_candidate(
     _validate_fast_lane_ssrf(initial_canonical, use_live_dns=use_live_dns)
 
     getter = http_get or (
-        lambda u: safe_http_get(u, user_agent=config.user_agent, max_bytes=MAX_HTTP_BYTES)
+        lambda u: safe_http_get(
+            u,
+            user_agent=config.user_agent,
+            max_bytes=MAX_HTTP_BYTES,
+            stop_on_youtube_redirect=True,
+        )
     )
+
+    # Fast path for direct YouTube URLs: never scrape watch-page HTML from datacenter IPs.
+    if is_youtube_host(initial_canonical):
+        if extract_youtube_video_id(initial_canonical) is None:
+            raise FetchIncompleteError(
+                f"FETCH_INCOMPLETE: Unsupported non-video YouTube URL (url={initial_canonical})",
+                url=url,
+                canonical_url=initial_canonical,
+                title=extract_domain(initial_canonical),
+                reason="Unsupported non-video YouTube URL (only public 11-char video URLs are supported)",
+            )
+        yt_title, yt_channel_key, yt_feed_url, _ = fetch_youtube_oembed_metadata(
+            initial_canonical, getter=getter, use_live_dns=use_live_dns
+        )
+        return _make_youtube_fast_lane_item(
+            original_url=url,
+            canonical_url=initial_canonical,
+            title=yt_title,
+            channel_key=yt_channel_key,
+            discovered_feed_url=yt_feed_url,
+        )
 
     def _safe_fetch(target_url: str) -> tuple[str, str]:
         _validate_fast_lane_ssrf(target_url, use_live_dns=use_live_dns)
@@ -1359,6 +1715,25 @@ def build_fast_lane_candidate(
             final_canonical, decoded = _safe_fetch(initial_canonical)
             resolved_initial_canonical = final_canonical
             visited.add(final_canonical)
+            if is_youtube_host(final_canonical):
+                if extract_youtube_video_id(final_canonical) is None:
+                    raise FetchIncompleteError(
+                        f"FETCH_INCOMPLETE: Redirected to unsupported non-video YouTube URL (url={final_canonical})",
+                        url=url,
+                        canonical_url=final_canonical,
+                        title=extract_domain(final_canonical),
+                        reason="Redirected to unsupported non-video YouTube URL",
+                    )
+                yt_title, yt_channel_key, yt_feed_url, _ = fetch_youtube_oembed_metadata(
+                    final_canonical, getter=getter, use_live_dns=use_live_dns
+                )
+                return _make_youtube_fast_lane_item(
+                    original_url=url,
+                    canonical_url=final_canonical,
+                    title=yt_title,
+                    channel_key=yt_channel_key,
+                    discovered_feed_url=yt_feed_url,
+                )
             title, raw_title, plan_b_urls, discovered_feed = _parse_html_metadata(
                 decoded, final_canonical, visited, use_live_dns=use_live_dns
             )
@@ -1378,7 +1753,7 @@ def build_fast_lane_candidate(
                 # Return immediately unless this is an X/Twitter status page with an embedded external article link
                 if not (extract_domain(final_canonical) in _X_STATUS_DOMAINS and plan_b_urls):
                     return initial_item
-        except SSRFError:
+        except (SSRFError, FetchIncompleteError):
             raise
         except Exception as exc:  # noqa: BLE001
             last_reason = f"Initial HTTP fetch failed: {redact_secrets(str(exc))[:160]}"
@@ -1391,6 +1766,30 @@ def build_fast_lane_candidate(
         if extra_fetches >= MAX_PLAN_B_FETCHES:
             return None
         visited.add(target_url)
+
+        if is_youtube_host(target_url):
+            if extract_youtube_video_id(target_url) is None:
+                last_reason = "Skipped unsupported non-video YouTube Plan B link"
+                return None
+            extra_fetches += 1
+            try:
+                yt_title, yt_channel_key, yt_feed_url, oembed_status = (
+                    fetch_youtube_oembed_metadata(
+                        target_url, getter=getter, use_live_dns=use_live_dns
+                    )
+                )
+            except SSRFError:
+                return None
+            if oembed_status == 404:
+                last_reason = "YouTube Plan B target returned oEmbed HTTP 404 (unavailable video)"
+                return None
+            return _make_youtube_fast_lane_item(
+                original_url=url,
+                canonical_url=target_url,
+                title=yt_title,
+                channel_key=yt_channel_key,
+                discovered_feed_url=yt_feed_url,
+            )
 
         if _github_blob_to_raw_url(target_url) is not None:
             extra_fetches += 1
@@ -1422,6 +1821,33 @@ def build_fast_lane_candidate(
         except Exception:  # noqa: BLE001
             return None
         visited.add(cand_final)
+        if is_youtube_host(cand_final):
+            if extract_youtube_video_id(cand_final) is None:
+                last_reason = "Skipped Plan B redirect to unsupported non-video YouTube URL"
+                return None
+            yt_title, yt_channel_key, yt_feed_url, oembed_status = "", "", "", 0
+            if extra_fetches < MAX_PLAN_B_FETCHES:
+                extra_fetches += 1
+                try:
+                    yt_title, yt_channel_key, yt_feed_url, oembed_status = (
+                        fetch_youtube_oembed_metadata(
+                            cand_final, getter=getter, use_live_dns=use_live_dns
+                        )
+                    )
+                except SSRFError:
+                    return None
+                if oembed_status == 404:
+                    last_reason = (
+                        "YouTube Plan B redirect target returned oEmbed HTTP 404 (unavailable video)"
+                    )
+                    return None
+            return _make_youtube_fast_lane_item(
+                original_url=url,
+                canonical_url=cand_final,
+                title=yt_title,
+                channel_key=yt_channel_key,
+                discovered_feed_url=yt_feed_url,
+            )
         cand_title, cand_raw_title, _, cand_feed = _parse_html_metadata(
             cand_html, cand_final, visited, use_live_dns=use_live_dns
         )
@@ -1541,16 +1967,50 @@ def enrich_survivor_body(
 ) -> CandidateItem:
     """Deterministically fetch readable target-page text ONLY for short-body Stage 1 survivors.
 
-    Fails closed (`enrichment_status='fetch_blocked'`) on SSRF error, HTTP block, paywall,
-    JS wall, or CAPTCHA, and passively captures `<link rel="alternate">` RSS/Atom feed URLs.
+    Short-circuits YouTube video URLs without GETting watch-page HTML (querying metadata-only
+    `www.youtube.com/oembed` only when channel `domain` is unscoped), fails closed
+    (`enrichment_status='fetch_blocked'`) on SSRF error, HTTP block, paywall, JS wall, or
+    CAPTCHA, and passively captures `<link rel="alternate">` RSS/Atom feed URLs.
     """
+    use_live_dns = http_get is None
+    getter = http_get or (
+        lambda u: safe_http_get(
+            u,
+            user_agent=config.user_agent,
+            max_bytes=MAX_HTTP_BYTES,
+            stop_on_youtube_redirect=True,
+        )
+    )
+
+    if is_youtube_host(item.canonical_url):
+        if extract_youtube_video_id(item.canonical_url) is None:
+            return item.model_copy(update={"enrichment_status": "fetch_blocked"})
+        yt_canon = canonicalize_url(item.canonical_url)
+        if _is_scoped_youtube_source_key(item.domain):
+            return item.model_copy(
+                update={"canonical_url": yt_canon, "enrichment_status": "not_needed"}
+            )
+        try:
+            yt_title, yt_channel_key, yt_feed_url, _ = fetch_youtube_oembed_metadata(
+                yt_canon, getter=getter, use_live_dns=use_live_dns
+            )
+        except SSRFError:
+            return item.model_copy(update={"enrichment_status": "fetch_blocked"})
+        updates: dict[str, object] = {
+            "canonical_url": yt_canon,
+            "enrichment_status": "not_needed",
+        }
+        if yt_channel_key:
+            updates["domain"] = yt_channel_key
+        if yt_feed_url and not item.discovered_feed_url:
+            updates["discovered_feed_url"] = yt_feed_url
+        if yt_title and not item.title.strip():
+            updates["title"] = yt_title
+        return item.model_copy(update=updates)
+
     if len(item.body) >= SHORT_BODY_ENRICH_THRESHOLD:
         return item.model_copy(update={"enrichment_status": "feed_sufficient"})
 
-    use_live_dns = http_get is None
-    getter = http_get or (
-        lambda u: safe_http_get(u, user_agent=config.user_agent, max_bytes=MAX_HTTP_BYTES)
-    )
     try:
         raw_blob = _try_fetch_github_blob_raw(
             item.canonical_url, getter=getter, use_live_dns=use_live_dns
@@ -1568,6 +2028,25 @@ def enrich_survivor_body(
             return item.model_copy(update={"enrichment_status": "fetch_blocked"})
 
         final_url, raw_bytes = getter(item.canonical_url)
+        if final_url and is_youtube_host(final_url):
+            yt_canon = canonicalize_url(final_url)
+            if extract_youtube_video_id(yt_canon) is None:
+                return item.model_copy(update={"enrichment_status": "fetch_blocked"})
+            yt_title, yt_channel_key, yt_feed_url, _ = fetch_youtube_oembed_metadata(
+                yt_canon, getter=getter, use_live_dns=use_live_dns
+            )
+            yt_updates: dict[str, object] = {
+                "canonical_url": yt_canon,
+                "enrichment_status": "not_needed",
+            }
+            if yt_channel_key:
+                yt_updates["domain"] = yt_channel_key
+            if yt_feed_url and not item.discovered_feed_url:
+                yt_updates["discovered_feed_url"] = yt_feed_url
+            if yt_title and not item.title.strip():
+                yt_updates["title"] = yt_title
+            return item.model_copy(update=yt_updates)
+
         decoded = raw_bytes.decode("utf-8", errors="replace")
         parser = _parse_plan_b_html(decoded)
         page_title = sanitize_single_line(parser.title_text, max_chars=240)

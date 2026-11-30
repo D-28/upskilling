@@ -2706,4 +2706,248 @@ def test_combined_fast_lane_with_coherence_gate_and_90d_window_expiry() -> None:
     assert "stale.example.dev" not in report
 
 
+def test_youtube_domain_precedence_in_state_and_cli_and_source_domains_suppression() -> None:
+    from scripts.radar.cli import build_job_summary_markdown
+    from scripts.radar.fetcher import make_item_id
+    from scripts.radar.models import (
+        CandidateSummary,
+        FeedEntry,
+        FeedRegistry,
+        RunResult,
+    )
+    from scripts.radar.state import apply_run_result_to_state
+
+    now = datetime(2026, 11, 28, 12, 0, tzinfo=UTC)
+    now_iso = now.isoformat()
+    uc_id = "UCLKPca3kblGmBJrYanHvUuQ"
+    watch_url = "https://www.youtube.com/watch?v=vlfCjWuv4es"
+    iid = make_item_id(watch_url)
+    empty_registry = FeedRegistry(feeds=[])
+
+    def _approved_yt_result(
+        *,
+        domain: str,
+        discovered_feed_url: str = "",
+        feed_id: str = "fast-lane",
+        fast_lane_url: str | None = watch_url,
+    ) -> RunResult:
+        return RunResult(
+            run_at=now_iso,
+            iso_week="2026-W48",
+            mode="enforce",
+            fast_lane_url=fast_lane_url,
+            candidate_summaries=[
+                CandidateSummary(
+                    item_id=iid,
+                    feed_id=feed_id,
+                    feed_name="Manual Fast-Lane",
+                    title="Building Reliable Coding Agents",
+                    url=watch_url,
+                    canonical_url=watch_url,
+                    domain=domain,
+                    body_chars=2400,
+                    word_count=380,
+                    enrichment_status="not_needed",
+                    discovered_feed_url=discovered_feed_url,
+                )
+            ],
+            stage3_verdict=Stage3CoherenceVerdict(
+                decision="APPROVE_SYNTHESIS",
+                executive_summary="Approved talk.",
+                item_audits=[
+                    Stage3ItemAudit(
+                        item_id=iid,
+                        verdict="APPROVE_SYNTHESIS",
+                        poisons=SystemicPoisonFlags(),
+                        rationale="Concrete eval harness benchmarks.",
+                    )
+                ],
+                syntheses=[
+                    Stage3SynthesisProposal(
+                        title="Deterministic Video Benchmarks",
+                        source_item_ids=[iid],
+                        target_repo_files=["playbooks/verification-engineering.md"],
+                        unified_thesis="Adds concrete harness metrics.",
+                        proposed_repo_changes="Add benchmark bullet.",
+                    )
+                ],
+            ),
+        )
+
+    # 1. Fast-lane YouTube with oEmbed @handle: cs.domain overrides bare youtube.com in BOTH state.py and cli.py
+    handle_res = _approved_yt_result(domain="youtube.com/@aidotengineer")
+    summary_handle = build_job_summary_markdown(
+        handle_res, health=FeedHealthState(), registry=empty_registry
+    )
+    assert "### Source Consideration" in summary_handle
+    assert "`youtube.com/@aidotengineer`" in summary_handle
+    assert "resolve YouTube channel ID (`UC...`)" in summary_handle
+    assert "none advertised in HTML" not in summary_handle
+
+    _, health_handle = apply_run_result_to_state(
+        SeenState(), FeedHealthState(), handle_res, registry=empty_registry
+    )
+    assert "youtube.com/@aidotengineer" in health_handle.unsubscribed_domain_hits
+    assert "youtube.com" not in health_handle.unsubscribed_domain_hits
+    assert health_handle.unsubscribed_domain_hits["youtube.com/@aidotengineer"].source_class == "serial_publisher"
+
+    # 2. Scoped UC channel preserves case-exact discovered_feed_url in state & Source Consideration
+    uc_feed = f"https://www.youtube.com/feeds/videos.xml?channel_id={uc_id}"
+    uc_res = _approved_yt_result(
+        domain=f"youtube.com/channel/{uc_id.lower()}",
+        discovered_feed_url=uc_feed,
+    )
+    summary_uc = build_job_summary_markdown(
+        uc_res, health=FeedHealthState(), registry=empty_registry
+    )
+    assert f"`youtube.com/channel/{uc_id.lower()}`" in summary_uc
+    assert uc_feed in summary_uc
+    _, health_uc = apply_run_result_to_state(
+        SeenState(), FeedHealthState(), uc_res, registry=empty_registry
+    )
+    assert health_uc.unsubscribed_domain_hits[f"youtube.com/channel/{uc_id.lower()}"].discovered_feed_url == uc_feed
+
+    # 3. Subscribed channel feed with source_domains=["youtube.com/@aidotengineer"] suppresses duplicate callouts
+    subscribed_reg = FeedRegistry(
+        feeds=[
+            FeedEntry(
+                id="ai-engineer-yt",
+                name="AI Engineer YouTube",
+                type="rss",
+                url=uc_feed,
+                source_domains=["youtube.com/@aidotengineer"],
+            )
+        ]
+    )
+    assert "### Source Consideration" not in build_job_summary_markdown(
+        handle_res, health=FeedHealthState(), registry=subscribed_reg
+    )
+    _, health_sub = apply_run_result_to_state(
+        SeenState(), FeedHealthState(), handle_res, registry=subscribed_reg
+    )
+    assert health_sub.unsubscribed_domain_hits == {}
+
+    # 4. Unscoped bare domain="youtube.com" (e.g., oEmbed 429) suppresses Source Consideration
+    unscoped_res = _approved_yt_result(domain="youtube.com")
+    assert "### Source Consideration" not in build_job_summary_markdown(
+        unscoped_res, health=FeedHealthState(), registry=empty_registry
+    )
+
+
+def test_ticket1_fast_lane_youtube_empty_body_fails_closed_before_llm_and_seen_skip(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    import json
+
+    from scripts.radar.cli import main
+    from scripts.radar.fetcher import make_item_id
+    from scripts.radar.models import SeenRecord
+
+    config = PipelineConfig(repo_root=REPO_ROOT, feeds_path=REPO_ROOT / "radar" / "feeds.yaml")
+    watch_canon = "https://www.youtube.com/watch?v=vlfCjWuv4es"
+    watch_id = make_item_id(watch_canon)
+    oembed_payload = json.dumps(
+        {
+            "title": "Building Reliable Coding Agents",
+            "author_url": "https://www.youtube.com/@AIDotEngineer",
+        }
+    ).encode("utf-8")
+
+    llm_calls = 0
+
+    class _FailIfCalledLLM:
+        def triage_stage1_batch(self, items, repo_inventory):
+            nonlocal llm_calls
+            llm_calls += 1
+            raise AssertionError("Stage 1 must not be called")
+
+        def analyze_stage2_survivor(self, item, target_repo_context):
+            nonlocal llm_calls
+            llm_calls += 1
+            raise AssertionError("Stage 2 must not be called")
+
+        def evaluate_stage3_coherence(self, candidates, full_repo_baseline):
+            nonlocal llm_calls
+            llm_calls += 1
+            raise AssertionError("Stage 3 must not be called on empty-body YouTube item")
+
+    def _oembed_only(u: str) -> tuple[str, bytes]:
+        assert u.startswith("https://www.youtube.com/oembed?"), f"Unexpected GET: {u}"
+        return u, oembed_payload
+
+    # 1. Unseen fast-lane YouTube fails closed with FETCH_INCOMPLETE, 0 LLM calls, 0 seen writes
+    res = run_pipeline(
+        config,
+        seen=SeenState(),
+        mode="observe",
+        fast_lane_url="https://youtu.be/vlfCjWuv4es?si=share123",
+        llm_client=_FailIfCalledLLM(),
+        http_get=_oembed_only,
+        now=datetime(2026, 11, 28, 12, 0, tzinfo=UTC),
+    )
+    assert llm_calls == 0
+    assert res.status == "FETCH_INCOMPLETE"
+    assert res.error_code == "FETCH_INCOMPLETE"
+    assert res.total_estimated_cost_usd == 0.0
+    assert res.traces == []
+    assert res.new_seen_records == {}
+    assert res.candidate_summaries[0].canonical_url == watch_canon
+    assert res.candidate_summaries[0].domain == "youtube.com/@aidotengineer"
+
+    # CLI exits 1 on Ticket 1 fail-closed guard
+    monkeypatch.setattr("scripts.radar.fetcher.safe_http_get", lambda u, **kwargs: _oembed_only(u))
+    cli_out = tmp_path / "yt-run-result.json"
+    exit_code = main(
+        [
+            "--repo-root",
+            str(REPO_ROOT),
+            "run",
+            "--mode",
+            "observe",
+            "--url",
+            "https://youtu.be/vlfCjWuv4es",
+            "--output",
+            str(cli_out),
+        ]
+    )
+    assert exit_code == 1
+
+    # 2. Already-seen YouTube video skips cleanly ($0 LLM, status=OK) when force=False
+    pre_seen = SeenState(
+        items={
+            watch_id: SeenRecord(
+                canonical_url=watch_canon,
+                feed_id="fast-lane",
+                verdict="STAGE3:SUBSUMED_BY",
+            )
+        }
+    )
+    skipped = run_pipeline(
+        config,
+        seen=pre_seen,
+        mode="observe",
+        fast_lane_url="https://youtu.be/vlfCjWuv4es",
+        force=False,
+        llm_client=_FailIfCalledLLM(),
+        http_get=_oembed_only,
+        now=datetime(2026, 11, 28, 12, 5, tzinfo=UTC),
+    )
+    assert llm_calls == 0
+    assert skipped.status == "OK"
+    assert skipped.candidates_fetched == 0
+
+
+def test_stage3_full_repo_baseline_char_ceiling() -> None:
+    """Enforce REVIEW.md Rule #5: keep FULL_REPO_BASELINE_GLOBS lean for Stage 3."""
+    from scripts.radar.inventory import load_full_repo_baseline
+
+    baseline = load_full_repo_baseline(REPO_ROOT)
+    assert len(baseline) <= 85_000, (
+        f"Stage 3 full-repo baseline grew to {len(baseline):,} chars (ceiling: 85,000). "
+        "Keep FULL_REPO_BASELINE_GLOBS lean or prune verbose docs."
+    )
+
+
+
 
