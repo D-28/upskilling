@@ -71,6 +71,12 @@ Spec & vertical tickets: [`docs/specs/coherence-gate-and-fast-lane.md`](docs/spe
 - [x] **Source-promotion tracking & pipeline audit hardening (PR #18):** Added Stage 0 hygiene, accurate wall detection, source-promotion domain tracking, full synthesis prose rendering, and workflow hardening.
 - [ ] **Future consideration (if needed):** If Plan B repeatedly fails (`FETCH_INCOMPLETE`) on paywalled or X-Article links, add an Antigravity local browser/CLI fallback (`$0` marginal API spend using Google AI Pro/Ultra sub) that evaluates logged-in page text locally against the Coherence Gate.
 
+### Phase 6 — Two-Stage Agentic YouTube Multimodal Ingestion (`[C]`, `[F]`, `[G]`)
+Spec & vertical tickets: [`docs/specs/youtube-multimodal-ingestion.md`](docs/specs/youtube-multimodal-ingestion.md) · [`docs/adr/0002-youtube-multimodal-ingestion.md`](docs/adr/0002-youtube-multimodal-ingestion.md) · [`docs/GLOSSARY.md`](docs/GLOSSARY.md).
+- [ ] **Ticket 1:** Stage 0 YouTube canonicalization (`watch`/`youtu.be`/`live`/`shorts` -> `watch?v=<id>`), Atom `<media:description>` + `<yt:channelId>` parsing, channel-scoped `serial_publisher` `Source Key`s, and resilient `youtube.com/oembed` pre-gate (`401`/`403`/`404` fail closed, transient `429`/`5xx` fall through).
+- [ ] **Ticket 2:** Streaming `STAGE2_MODEL` `AGENTIC` video distillation (`v1beta`, `300s` stream, `REPO_INVENTORY` delta prompt, `16,000`-char `[MM:SS]` dossier envelope, `tools=None`) + `tool_use_prompt_token_count` cost telemetry and silent-fallback unit tests.
+- [ ] **Ticket 3:** End-to-end pipeline wiring across `fast_lane_url` (including Plan B YouTube targets) and daily feed Stage 1 survivors (`MAX_VIDEO_DISTILLATIONS_PER_RUN = 2`, un-burning overflow in `seen.json`), Job Summary telemetry, and `docs/radar-setup.md` updates.
+
 ---
 
 ## 4. Research Angles by Career Track
