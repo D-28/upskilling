@@ -71,6 +71,13 @@ Spec & vertical tickets: [`docs/specs/coherence-gate-and-fast-lane.md`](docs/spe
 - [x] **Source-promotion tracking & pipeline audit hardening (PR #18):** Added Stage 0 hygiene, accurate wall detection, source-promotion domain tracking, full synthesis prose rendering, and workflow hardening.
 - [ ] **Future consideration (if needed):** If Plan B repeatedly fails (`FETCH_INCOMPLETE`) on paywalled or X-Article links, add an Antigravity local browser/CLI fallback (`$0` marginal API spend using Google AI Pro/Ultra sub) that evaluates logged-in page text locally against the Coherence Gate.
 
+### Phase 6 — Single-Pass Multimodal YouTube Ingestion (`[C]`, `[F]`, `[G]`)
+Spec & vertical tickets: [`docs/specs/youtube-multimodal-ingestion.md`](docs/specs/youtube-multimodal-ingestion.md) · [`docs/adr/0002-youtube-multimodal-ingestion.md`](docs/adr/0002-youtube-multimodal-ingestion.md) · [`docs/GLOSSARY.md`](docs/GLOSSARY.md).
+- [ ] **Ticket 0 (Spike, no merge):** Live A/B on 3 public talks (`vlfCjWuv4es` ~20m, ~60m, ~120m) comparing `STATIC` (`LOW`/`MEDIUM` res, `fps=0.1`, `TRANSCRIPT+FRAMES`, `end_offset="5400s"`) vs `AGENTIC`, recording latency, cost, slide legibility, and 1 response fixture before flipping `ADR-0002` to `Accepted`.
+- [ ] **Ticket 1:** Stage 0 YouTube ID canonicalization & ID-only dedupe, Atom `<yt:videoId>`/`<media:description>`/`<yt:channelId>` + `views="0"` premiere deferral, metadata-only `www.youtube.com/oembed`, lowercase channel `Source Key`s + `cs.domain` precedence in `state.py`/`cli.py`, HTTP short-circuits, and Stage 3 baseline char-cap test.
+- [ ] **Ticket 2:** Unified multimodal `_call_structured` (`list[Part]`, forced `v1beta`, per-request `300s` `HttpOptions`, `automatic_continuation=False`, `max_attempts=1`), `Stage2VideoAnalysis` + `VideoDigest` (`<= 8,000`-char repo-agnostic digest), `LLMCallTrace` (`extra="ignore"`, `tool_use_prompt_tokens`), terminal 4xx vs transient errors, and runtime media-token checks.
+- [ ] **Ticket 3:** End-to-end wiring in `cli.py` (pre-LLM `seen.json` check, single-pass daily & fast-lane video routing, budget reservation + run-level deadline, pre-slice `MAX_VIDEO_DISTILLATIONS_PER_RUN = 2` overflow un-burn, `fast_lane_failed` exit-code fix, `candidate_summaries` refresh) and `docs/radar-setup.md` updates.
+
 ---
 
 ## 4. Research Angles by Career Track
