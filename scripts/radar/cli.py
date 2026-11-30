@@ -14,17 +14,16 @@ from scripts.radar.fetcher import (
     FetchIncompleteError,
     build_fast_lane_candidate,
     canonicalize_url,
-    classify_source,
-    classify_source_key,
     enrich_survivor_body,
     extract_domain,
     extract_source_key,
+    extract_youtube_video_id,
     fetch_candidates,
     is_source_subscribed,
     load_feed_registry,
     make_item_id,
-    normalize_source_key,
     parse_timestamp,
+    resolve_candidate_source,
     resolve_feed_hint,
     subscribed_source_keys,
 )
@@ -171,18 +170,9 @@ def _build_source_consideration_lines(
         cs = candidates_by_id.get(iid)
         if cs is None:
             continue
-        source_key = (
-            extract_source_key(cs.canonical_url)
-            if cs.canonical_url
-            else normalize_source_key(cs.domain)
-        )
+        source_key, src_class = resolve_candidate_source(cs.canonical_url, cs.domain)
         if not source_key or is_source_subscribed(source_key, subscribed):
             continue
-        src_class = (
-            classify_source(cs.canonical_url)
-            if cs.canonical_url
-            else classify_source_key(source_key)
-        )
         if src_class != "serial_publisher":
             continue
         run_ids_by_source.setdefault(source_key, set()).add(iid)
@@ -215,6 +205,11 @@ def _build_source_consideration_lines(
         if feed_url:
             safe_feed = sanitize_single_line(feed_url, 200).replace("`", "")
             feed_clause = f"feed: `{safe_feed}`"
+        elif source_key.startswith("youtube.com/@"):
+            feed_clause = (
+                "feed: resolve YouTube channel ID (`UC...`) for "
+                "`https://www.youtube.com/feeds/videos.xml?channel_id=<UC...>`"
+            )
         else:
             feed_clause = "feed: none advertised in HTML"
         hit_label = "1 hit" if total_hits == 1 else f"{total_hits} distinct 90d hits"
@@ -579,6 +574,36 @@ def run_pipeline(
             or fast_candidate.canonical_url in seen_urls
         ):
             candidates = []
+        elif (
+            mode != "bootstrap"
+            and extract_youtube_video_id(fast_candidate.canonical_url) is not None
+            and not fast_candidate.body.strip()
+        ):
+            # Ticket 1 fail-closed guard: refuse to pass empty-body YouTube items into Stage 3
+            # until Ticket 3 wires single-pass multimodal video distillation into cli.py.
+            incomplete_yt = fast_candidate.model_copy(
+                update={"enrichment_status": "fetch_incomplete"}
+            )
+            incomplete_result = RunResult(
+                run_at=run_at,
+                iso_week=iso_week,
+                mode=mode,  # type: ignore[arg-type]
+                fast_lane_url=fast_lane_url,
+                force=force,
+                run_coherence_gate=effective_coherence_gate,
+                status="FETCH_INCOMPLETE",
+                error_code="FETCH_INCOMPLETE",
+                error_message=(
+                    "FETCH_INCOMPLETE: YouTube multimodal video extraction is not yet wired into "
+                    "cli.py (Ticket 3); refusing to route an empty body into Stage 3."
+                ),
+                candidate_summaries=[_to_candidate_summary(incomplete_yt)],
+                candidates_fetched=0,
+            )
+            incomplete_result.summary_markdown = build_job_summary_markdown(
+                incomplete_result, health=health, registry=effective_registry
+            )
+            return incomplete_result
         else:
             candidates = [fast_candidate]
     else:
@@ -701,6 +726,9 @@ def run_pipeline(
                 item = enrich_survivor_body(item, config=config, http_get=http_get)
                 by_id[sv.item_id] = item
                 if sv.item_id in summaries_by_id:
+                    summaries_by_id[sv.item_id].title = item.title
+                    summaries_by_id[sv.item_id].canonical_url = item.canonical_url
+                    summaries_by_id[sv.item_id].domain = item.domain
                     summaries_by_id[sv.item_id].body_chars = len(item.body)
                     summaries_by_id[sv.item_id].word_count = len(item.body.split())
                     summaries_by_id[sv.item_id].enrichment_status = item.enrichment_status

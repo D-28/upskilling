@@ -82,6 +82,8 @@ def test_property_rubric_scoring_gates_and_thresholds(
         st.from_regex(r"x\.com/@[a-z0-9_]{2,12}", fullmatch=True),
         st.from_regex(r"medium\.com/@[a-z0-9_\-]{2,12}", fullmatch=True),
         st.from_regex(r"dev\.to/[a-z0-9_]{2,12}", fullmatch=True),
+        st.from_regex(r"youtube\.com/@[a-z0-9._\-]{2,15}", fullmatch=True),
+        st.from_regex(r"youtube\.com/channel/uc[a-z0-9_\-]{22}", fullmatch=True),
     ),
 )
 def test_property_radar_marker_round_trip(item_id: str, feed_id: str, domain: str) -> None:

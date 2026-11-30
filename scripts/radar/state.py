@@ -13,11 +13,10 @@ from typing import Any
 
 from scripts.radar.config import MAX_SEEN_ITEMS
 from scripts.radar.fetcher import (
-    classify_source,
     classify_source_key,
-    extract_source_key,
     is_source_subscribed,
     normalize_source_key,
+    resolve_candidate_source,
     resolve_feed_hint,
     subscribed_source_keys,
 )
@@ -257,22 +256,13 @@ def apply_run_result_to_state(
             cs = summaries_by_id.get(iid)
             if cs is None:
                 continue
-            source_key = (
-                extract_source_key(cs.canonical_url)
-                if cs.canonical_url
-                else normalize_source_key(cs.domain)
-            )
+            source_key, src_class = resolve_candidate_source(cs.canonical_url, cs.domain)
             if not source_key:
                 continue
             if subscribed and is_source_subscribed(source_key, subscribed):
                 continue
             hit = updated_health.unsubscribed_domain_hits.setdefault(
                 source_key, DomainHitRecord()
-            )
-            src_class = (
-                classify_source(cs.canonical_url)
-                if cs.canonical_url
-                else classify_source_key(source_key)
             )
             if src_class == "serial_publisher" or not hit.source_class:
                 hit.source_class = src_class
