@@ -448,6 +448,14 @@
       "title_hash": "1ad43239d361",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "97174fffe966": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+      "content_hash": "197e9a3b477f",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-01T03:41:55.614137+00:00",
+      "title_hash": "2b56af196a2b",
+      "verdict": "ALREADY_COVERED"
+    },
     "981d6178a1cb": {
       "canonical_url": "https://simonwillison.net/2026/Nov/23/ladybird",
       "content_hash": "9f3114b4a7cf",
@@ -455,6 +463,14 @@
       "first_seen_at": "2026-11-24T17:19:24.307049+00:00",
       "title_hash": "38e130ceedc6",
       "verdict": "NO_WORKFLOW_DELTA"
+    },
+    "99f1203c621d": {
+      "canonical_url": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
+      "content_hash": "67c212533092",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-01T03:41:55.614137+00:00",
+      "title_hash": "8ac87fc2e574",
+      "verdict": "MODEL_RELEASE_FLUFF"
     },
     "9a36b64e1e92": {
       "canonical_url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp",
@@ -576,6 +592,22 @@
       "title_hash": "67e152403a4d",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "c342853d324f": {
+      "canonical_url": "https://openai.com/business/customer-stories/netomi-2026",
+      "content_hash": "a545ab8f94fe",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-01T03:41:55.614137+00:00",
+      "title_hash": "784d5aefad88",
+      "verdict": "MARKETING_REBRAND"
+    },
+    "ca05aa11881f": {
+      "canonical_url": "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026",
+      "content_hash": "9bec3e6f3f9b",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-01T03:41:55.614137+00:00",
+      "title_hash": "546a88efca3f",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "d1a8a8c302ae": {
       "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332",
       "content_hash": "48b8b81b9c31",
@@ -583,6 +615,22 @@
       "first_seen_at": "2026-11-25T22:16:45.346467+00:00",
       "title_hash": "b6594102d52e",
       "verdict": "ALREADY_COVERED"
+    },
+    "db3c60c33339": {
+      "canonical_url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-01T03:41:55.614137+00:00",
+      "title_hash": "fcb71d2d9251",
+      "verdict": "ALREADY_COVERED"
+    },
+    "dd91bbeb33a5": {
+      "canonical_url": "https://simonwillison.net/2026/Nov/30/week-progress",
+      "content_hash": "1ea016b551d8",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-01T03:41:55.614137+00:00",
+      "title_hash": "ee580788f0ad",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "e2c2e0af508d": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.2",
@@ -658,5 +706,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-11-29T21:13:26.589376+00:00"
+  "updated_at": "2026-12-01T03:41:55.614137+00:00"
 }
