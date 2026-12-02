@@ -2602,6 +2602,11 @@ def test_workflow_radar_ingest_hygiene_and_privilege_separation() -> None:
     # Job 1 fetches feed-health.json read-only and passes --health-path
     assert "for f in seen.json pending-candidates.json feed-health.json; do" in workflow_text
     assert "--health-path /tmp/radar-state-read/feed-health.json" in workflow_text
+    # Workflow defaults to live (enforce) mode with a binary dry_run checkbox
+    assert "dry_run:" in workflow_text
+    assert "inputs.dry_run && 'dry-run' || 'live'" in workflow_text
+    assert "|| vars.RADAR_MODE || 'live'" in workflow_text
+    assert "inputs.mode" not in workflow_text
     # Job 2 passes --summary-out to reconcile_prs reconcile
     assert '--summary-out "$GITHUB_STEP_SUMMARY"' in workflow_text
     # Job 2 checks out existing remote weekly branch even if HAS_OPEN_PR is false
@@ -2704,6 +2709,214 @@ def test_combined_fast_lane_with_coherence_gate_and_90d_window_expiry() -> None:
     )
     report = generate_feed_health_report(stale_health, registry, now=now)
     assert "stale.example.dev" not in report
+
+
+def test_live_default_binary_mode_and_dry_run_preserves_pending_signal(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    from scripts.radar.cli import main, normalize_run_mode
+    from scripts.radar.models import PendingCandidate, PendingCandidatesState
+    from scripts.radar.state import load_pending_candidates, save_pending_candidates
+
+    # 1. Binary mode aliases map cleanly to canonical internal modes
+    assert normalize_run_mode("live") == "enforce"
+    assert normalize_run_mode("prod") == "enforce"
+    assert normalize_run_mode("enforce") == "enforce"
+    assert normalize_run_mode("dry-run") == "observe"
+    assert normalize_run_mode("dry_run") == "observe"
+    assert normalize_run_mode("nonprod") == "observe"
+    assert normalize_run_mode("observe") == "observe"
+    assert normalize_run_mode("live", dry_run=True) == "observe"
+    assert normalize_run_mode("bootstrap") == "bootstrap"
+
+    # 2. Dry-run Coherence Gate MUST NOT wipe pending-candidates.json AND must retain Sunday survivors
+    config = PipelineConfig(repo_root=REPO_ROOT, feeds_path=REPO_ROOT / "radar" / "feeds.yaml")
+    seen_path = tmp_path / "state" / "seen.json"
+    health_path = tmp_path / "state" / "feed-health.json"
+    pending_path = tmp_path / "state" / "pending-candidates.json"
+    audits_path = tmp_path / "state" / "weekly-audits.md"
+    digest_dir = tmp_path / "radar"
+
+    buffered_item = CandidateItem(
+        item_id="a11111111111",
+        feed_id="hn-agentic",
+        feed_name="Hacker News",
+        title="Buffered High-Signal Contract",
+        url="https://example.dev/buffered-signal",
+        canonical_url="https://example.dev/buffered-signal",
+        domain="example.dev",
+        body="Concrete buffered signal awaiting live Coherence Gate.",
+    )
+    sunday_item = CandidateItem(
+        item_id="a22222222222",
+        feed_id="simon-willison",
+        feed_name="Simon Willison",
+        title="Sunday New High-Signal Contract",
+        url="https://example.dev/sunday-signal",
+        canonical_url="https://example.dev/sunday-signal",
+        domain="example.dev",
+        body="Concrete Sunday signal discovered during dry-run gate.",
+    )
+    save_pending_candidates(
+        pending_path,
+        PendingCandidatesState(
+            updated_at="2026-11-28T13:00:00+00:00",
+            items={
+                buffered_item.item_id: PendingCandidate(
+                    item=buffered_item,
+                    analysis=Stage2Analysis(
+                        item_id=buffered_item.item_id,
+                        passes_net_new_delta_gate=True,
+                        passes_substance_gate=True,
+                        counterargument_to_drop="Small scope.",
+                        dimensions=RubricDimensions(
+                            delta_novelty=2,
+                            durability=2,
+                            actionability=2,
+                            evidence_quality=1,
+                            career_leverage=1,
+                        ),
+                        target_repo_files=["playbooks/verification-engineering.md"],
+                        what_is_net_new="Buffered delta.",
+                        proposed_refinement="Preserve until live gate stages a Draft PR.",
+                        career_takeaway="Important.",
+                    ),
+                    score=8,
+                    disposition="STAGE",
+                    buffered_at="2026-11-28T13:00:00+00:00",
+                    iso_week="2026-W48",
+                )
+            },
+        ),
+    )
+
+    class _ApprovingGateLLM(_InventoryAwareStubLLM):
+        def triage_stage1_batch(self, items, repo_inventory):
+            verdicts = [
+                Stage1ItemVerdict(
+                    item_id=i.item_id,
+                    verdict="SURVIVOR",
+                    matched_repo_file="playbooks/verification-engineering.md",
+                    reason="Net-new signal.",
+                )
+                for i in items
+            ]
+            trace = LLMCallTrace(
+                stage="stage1",
+                requested_model="gemini-flash-lite-latest",
+                resolved_model_version="stub",
+                thinking_level="LOW",
+                api_version="v1beta",
+                estimated_cost_usd=0.0005,
+                item_ids=[i.item_id for i in items],
+            )
+            return Stage1BatchResponse(verdicts=verdicts), trace
+
+        def evaluate_stage3_coherence(self, candidates, full_repo_baseline):
+            ids = [c.item_id for c in candidates]
+            verdict = Stage3CoherenceVerdict(
+                decision="APPROVE_SYNTHESIS",
+                executive_summary="Both items clear all six Systemic Poisons.",
+                item_audits=[
+                    Stage3ItemAudit(
+                        item_id=iid,
+                        verdict="APPROVE_SYNTHESIS",
+                        poisons=SystemicPoisonFlags(),
+                        affected_repo_files=["playbooks/verification-engineering.md"],
+                        rationale="Durable operational invariant.",
+                    )
+                    for iid in ids
+                ],
+                syntheses=[
+                    Stage3SynthesisProposal(
+                        title="Combined Operational Invariant",
+                        source_item_ids=ids,
+                        target_repo_files=["playbooks/verification-engineering.md"],
+                        unified_thesis="Adopt deterministic checks.",
+                        proposed_repo_changes="Update Section 2A.",
+                        harmonization_and_pruning="Trim duplicate prose.",
+                        career_takeaway="High leverage.",
+                    )
+                ],
+            )
+            trace = LLMCallTrace(
+                stage="stage3",
+                requested_model="gemini-4-neon",
+                resolved_model_version="gemini-4-neon",
+                thinking_level="HIGH",
+                api_version="v1beta",
+                estimated_cost_usd=0.05,
+                item_ids=ids,
+            )
+            return verdict, trace
+
+    dry_res = run_pipeline(
+        config,
+        seen=SeenState(),
+        pending=load_pending_candidates(pending_path),
+        mode="dry-run",
+        run_coherence_gate=True,
+        offline_candidates=[sunday_item],
+        llm_client=_ApprovingGateLLM(),
+        now=datetime(2026, 11, 29, 13, 0, tzinfo=UTC),
+    )
+    assert dry_res.mode == "observe"
+    assert dry_res.stage3_verdict is not None
+    assert dry_res.stage3_verdict.decision == "APPROVE_SYNTHESIS"
+
+    dry_result_path = tmp_path / "dry-result.json"
+    dry_result_path.write_text(dry_res.model_dump_json(indent=2), encoding="utf-8")
+    dry_out = apply_run_result_files(
+        run_result_path=dry_result_path,
+        seen_path=seen_path,
+        health_path=health_path,
+        pending_path=pending_path,
+        audits_path=audits_path,
+        digest_dir=digest_dir,
+    )
+    # Dry run must NOT write digest files AND must preserve BOTH buffered items in pending-candidates.json
+    assert dry_out["added_to_digest"] == 0
+    assert not digest_dir.exists()
+    assert set(load_pending_candidates(pending_path).items.keys()) == {
+        buffered_item.item_id,
+        sunday_item.item_id,
+    }
+
+    # 3. Live CLI default (no --mode flag) resolves to enforce, stages digest, and clears pending buffer
+    live_out_json = tmp_path / "live-result.json"
+    monkeypatch.setattr("scripts.radar.cli.GeminiRadarClient", lambda cfg: _ApprovingGateLLM())
+    rc_live = main(
+        [
+            "--repo-root",
+            str(REPO_ROOT),
+            "run",
+            "--pending-path",
+            str(pending_path),
+            "--run-coherence-gate",
+            "--offline-items",
+            str(tmp_path / "empty-items.json")
+            if (tmp_path / "empty-items.json").write_text("[]", encoding="utf-8") >= 0
+            else "",
+            "--output",
+            str(live_out_json),
+        ]
+    )
+    assert rc_live == 0
+    live_out = apply_run_result_files(
+        run_result_path=live_out_json,
+        seen_path=seen_path,
+        health_path=health_path,
+        pending_path=pending_path,
+        audits_path=audits_path,
+        digest_dir=digest_dir,
+    )
+    assert live_out["mode"] == "enforce"
+    assert live_out["stage3_decision"] == "APPROVE_SYNTHESIS"
+    assert live_out["added_to_digest"] == 2
+    assert Path(str(live_out["digest_path"])).is_file()
+    assert load_pending_candidates(pending_path).items == {}
+
 
 
 

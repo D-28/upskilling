@@ -6,7 +6,9 @@ name: Automated Signal Radar Ingestion
 #   Zero git/PR write permissions; LLM calls have ZERO tools enabled.
 # - Job 2 (`stage-and-persist`): write access ONLY for orphan `radar-state` branch and
 #   rolling weekly Draft PRs touching `radar/*.md`. Zero LLM key, zero untrusted web fetches.
-# - Never auto-merges to `main`. Defaults to `observe` mode until repo variable `RADAR_MODE=enforce`.
+# - Never auto-merges to `main`. Live by default (`enforce`): Stage 3 `APPROVE_SYNTHESIS`
+#   always stages a weekly Draft PR touching `radar/*.md`. Use `dry_run=true` (or repo
+#   variable `RADAR_MODE=dry-run`) for non-destructive test runs.
 
 on:
   schedule:
@@ -14,26 +16,23 @@ on:
     - cron: "0 13 * * *"
   workflow_dispatch:
     inputs:
-      mode:
-        description: "Run mode (use 'bootstrap' on Day 1 to seed seen.json at $0 LLM cost)"
-        type: choice
-        default: observe
-        options:
-          - observe
-          - enforce
-          - bootstrap
       fast_lane_url:
         description: "Optional single HTTPS URL for ad-hoc manual triage (owner-only)"
         type: string
         required: false
         default: ""
+      dry_run:
+        description: "Dry run / test mode (log Job Summary only; do not open Draft PRs or clear pending buffer)"
+        type: boolean
+        required: false
+        default: false
       force:
-        description: "Bypass seen.json deduplication to force re-evaluation"
+        description: "Re-evaluate even if already seen (for fast_lane_url; re-scans recent feeds if URL is blank)"
         type: boolean
         required: false
         default: false
       run_coherence_gate:
-        description: "Drain pending-candidates.json through the weekly Coherence Gate"
+        description: "Evaluate buffered Mon-Sat candidates in Stage 3 now (instead of waiting for Sunday)"
         type: boolean
         required: false
         default: false
@@ -85,7 +84,7 @@ jobs:
           STAGE2_THINKING: ${{ vars.STAGE2_THINKING || 'HIGH' }}
           STAGE3_MODEL: ${{ vars.STAGE3_MODEL || 'gemini-4-neon' }}
           STAGE3_THINKING: ${{ vars.STAGE3_THINKING || 'HIGH' }}
-          RADAR_MODE_EFFECTIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || vars.RADAR_MODE || 'observe' }}
+          RADAR_MODE_EFFECTIVE: ${{ github.event_name == 'workflow_dispatch' && (inputs.dry_run && 'dry-run' || 'live') || vars.RADAR_MODE || 'live' }}
           FAST_LANE_URL: ${{ github.event_name == 'workflow_dispatch' && inputs.fast_lane_url || '' }}
           RADAR_FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && 'true' || 'false' }}
           RADAR_RUN_COHERENCE_GATE: ${{ github.event_name == 'workflow_dispatch' && inputs.run_coherence_gate && 'true' || 'false' }}
@@ -208,7 +207,7 @@ jobs:
             git -C /tmp/radar-state-wt push origin radar-state
           fi
 
-      - name: Stage rolling weekly Draft PR (enforce mode & Stage 3 APPROVE_SYNTHESIS only)
+      - name: Stage rolling weekly Draft PR (live mode & Stage 3 APPROVE_SYNTHESIS only)
         if: steps.apply.outputs.mode == 'enforce' && steps.apply.outputs.stage3_decision == 'APPROVE_SYNTHESIS' && steps.apply.outputs.staged_count != '0'
         env:
           GH_TOKEN: ${{ github.token }}
