@@ -57,7 +57,7 @@ Goal: catch leading-edge agentic engineering shifts within ~24h without X-scroll
 ### Phase 3 — Fail-Closed Delivery, Safe Rollout (`observe → enforce`) & Fast-Lane Intake (`[B]`, [`templates/undo-price-gating.md`](templates/undo-price-gating.md))
 - [x] Add 2-job privilege-separated GitHub Actions workflow ([`.github/workflows/radar-ingest.yml`](.github/workflows/radar-ingest.yml)) + CI workflow ([`.github/workflows/radar-ci.yml`](.github/workflows/radar-ci.yml)) + setup guide ([`docs/radar-setup.md`](docs/radar-setup.md)).
 - [x] Configure `GEMINI_API_KEY` secret + *"Allow GitHub Actions to create and approve pull requests"* in GitHub repo settings and seed `radar-state` (`bootstrap` + scheduled/manual runs live).
-- [ ] **2-week `observe` rollout (`[B]`):** Audit Actions Job Summaries and `radar-state/weekly-audits.md` for 2 weeks, tune thresholds/keywords if needed, then set repo variable `RADAR_MODE=enforce`.
+- [x] **Switch to live-by-default with binary `dry_run` mode (`[B]`):** Replaced the `observe`/`enforce` manual dropdown with a `dry_run` checkbox (default `false`) and defaulted scheduled runs to `live` (`enforce`) so Stage 3 `APPROVE_SYNTHESIS` always stages weekly Draft PRs and dry runs never wipe `pending-candidates.json`.
 
 ### Phase 4 — Empirical Feed Health, Promotion & Pruning Loop (`[B]`, `[F]`)
 - [x] Implement automated PR merge/close telemetry reconciliation and quarterly prune/≥2-hit promotion report generation ([`scripts/radar/reconcile_prs.py`](scripts/radar/reconcile_prs.py), [`scripts/radar/state.py`](scripts/radar/state.py)).

@@ -122,7 +122,7 @@ def apply_run_result_to_pending(
             and not stage3_errored
         )
     )
-    if gate_completed:
+    if gate_completed and result.mode == "enforce":
         updated.items.clear()
         updated.updated_at = result.run_at
         return updated
