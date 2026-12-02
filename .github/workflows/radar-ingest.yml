@@ -27,12 +27,12 @@ on:
         required: false
         default: false
       force:
-        description: "Bypass seen.json deduplication to force re-evaluation"
+        description: "Re-evaluate even if already seen (for fast_lane_url; re-scans recent feeds if URL is blank)"
         type: boolean
         required: false
         default: false
       run_coherence_gate:
-        description: "Drain pending-candidates.json through the weekly Coherence Gate"
+        description: "Evaluate buffered Mon-Sat candidates in Stage 3 now (instead of waiting for Sunday)"
         type: boolean
         required: false
         default: false
