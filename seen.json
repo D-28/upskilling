@@ -376,6 +376,14 @@
       "title_hash": "0ddcf16ba0dc",
       "verdict": "MARKETING_REBRAND"
     },
+    "8a3a6b050a30": {
+      "canonical_url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity",
+      "content_hash": "",
+      "feed_id": "google-deepmind-blog",
+      "first_seen_at": "2026-12-02T11:41:09.990121+00:00",
+      "title_hash": "5f1ae3aa79ac",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "8a62ea05f675": {
       "canonical_url": "https://simonwillison.net/2026/Nov/23/datasette-charts",
       "content_hash": "7fcbe9bb6968",
@@ -472,6 +480,14 @@
       "title_hash": "8ac87fc2e574",
       "verdict": "MODEL_RELEASE_FLUFF"
     },
+    "9a218bb1562c": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+      "content_hash": "188923d05224",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-02T11:41:09.990121+00:00",
+      "title_hash": "793688bdb3db",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "9a36b64e1e92": {
       "canonical_url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp",
       "content_hash": "",
@@ -560,6 +576,14 @@
       "title_hash": "e0db8c9f2ecc",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "b6b696f15133": {
+      "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+      "content_hash": "6472e50f82b1",
+      "feed_id": "openai-codex-releases",
+      "first_seen_at": "2026-12-02T11:41:09.990121+00:00",
+      "title_hash": "915138579a5b",
+      "verdict": "ALREADY_COVERED"
+    },
     "b7dfea651eb9": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.8",
       "content_hash": "",
@@ -614,6 +638,14 @@
       "feed_id": "claude-code-releases",
       "first_seen_at": "2026-11-25T22:16:45.346467+00:00",
       "title_hash": "b6594102d52e",
+      "verdict": "ALREADY_COVERED"
+    },
+    "d7fc64141297": {
+      "canonical_url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-02T11:41:09.990121+00:00",
+      "title_hash": "2395d913f107",
       "verdict": "ALREADY_COVERED"
     },
     "db3c60c33339": {
@@ -706,5 +738,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-01T03:41:55.614137+00:00"
+  "updated_at": "2026-12-02T11:41:09.990121+00:00"
 }
