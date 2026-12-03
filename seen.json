@@ -208,6 +208,14 @@
       "title_hash": "8f955b1d1b05",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "5cfa55849fae": {
+      "canonical_url": "https://github.com/finiteloop/truss",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-03T15:45:17.013582+00:00",
+      "title_hash": "da4912dc7206",
+      "verdict": "STAGE:7"
+    },
     "5e3b6c9f20fc": {
       "canonical_url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
       "content_hash": "",
@@ -448,6 +456,14 @@
       "title_hash": "1ee26324e5d4",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "93d76462df70": {
+      "canonical_url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-03T15:45:17.013582+00:00",
+      "title_hash": "2361213fefaa",
+      "verdict": "ALREADY_COVERED"
+    },
     "968543292084": {
       "canonical_url": "https://simonwillison.net/2026/Nov/25/datasette-charts",
       "content_hash": "da683499f034",
@@ -463,6 +479,14 @@
       "first_seen_at": "2026-12-01T03:41:55.614137+00:00",
       "title_hash": "2b56af196a2b",
       "verdict": "ALREADY_COVERED"
+    },
+    "97276f5c115f": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+      "content_hash": "b41f64370f4d",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-03T15:45:17.013582+00:00",
+      "title_hash": "18c939eedcd0",
+      "verdict": "MODEL_RELEASE_FLUFF"
     },
     "981d6178a1cb": {
       "canonical_url": "https://simonwillison.net/2026/Nov/23/ladybird",
@@ -738,5 +762,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-02T11:41:09.990121+00:00"
+  "updated_at": "2026-12-03T15:45:17.013582+00:00"
 }
