@@ -192,6 +192,22 @@
       "title_hash": "80fec32d2dca",
       "verdict": "MODEL_RELEASE_FLUFF"
     },
+    "56d181441129": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+      "content_hash": "a70f5e1e4a80",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-04T21:26:03.717690+00:00",
+      "title_hash": "08ff88a2e0e1",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
+    "577d91c08063": {
+      "canonical_url": "https://github.com/weavon/weavon",
+      "content_hash": "9c04f27aac1a",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-04T21:26:03.717690+00:00",
+      "title_hash": "1514b855468d",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "57e7781a892d": {
       "canonical_url": "https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available",
       "content_hash": "b770273f966a",
@@ -247,6 +263,14 @@
       "first_seen_at": "2026-11-25T22:16:45.346467+00:00",
       "title_hash": "59edebcebb63",
       "verdict": "MARKETING_REBRAND"
+    },
+    "638751a4bc9c": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+      "content_hash": "be21d8512d43",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-04T21:26:03.717690+00:00",
+      "title_hash": "06f047de24fd",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "67952d9a918d": {
       "canonical_url": "https://openai.com/index/inside-the-codex-sandbox",
@@ -311,6 +335,22 @@
       "first_seen_at": "2026-11-24T22:57:31.250535+00:00",
       "title_hash": "a703d13085ee",
       "verdict": "MODEL_RELEASE_FLUFF"
+    },
+    "7e2258c27f96": {
+      "canonical_url": "https://drawsolve.com/blog/building-with-ai",
+      "content_hash": "9f698676b25e",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-04T21:26:03.717690+00:00",
+      "title_hash": "037987120a44",
+      "verdict": "DROP:0"
+    },
+    "7e809406becf": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans",
+      "content_hash": "34fc7bf44b9e",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-04T21:26:03.717690+00:00",
+      "title_hash": "22564e39044f",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "7eea171611f3": {
       "canonical_url": "https://simonwillison.net/2026/Nov/24/astra-historical-mystery",
@@ -464,6 +504,14 @@
       "title_hash": "2361213fefaa",
       "verdict": "ALREADY_COVERED"
     },
+    "945434b71ed2": {
+      "canonical_url": "https://openai.com/index/how-we-measure-alignment",
+      "content_hash": "ccc891c64e8f",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-04T21:26:03.717690+00:00",
+      "title_hash": "ea05d2dfbc7e",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "968543292084": {
       "canonical_url": "https://simonwillison.net/2026/Nov/25/datasette-charts",
       "content_hash": "da683499f034",
@@ -591,6 +639,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "a44d3e58e3ee",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "b3750d974286": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot",
+      "content_hash": "c159205bca97",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-04T21:26:03.717690+00:00",
+      "title_hash": "eca9f50c9c33",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "b65bdd42b1e8": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.4",
@@ -762,5 +818,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-03T15:45:17.013582+00:00"
+  "updated_at": "2026-12-04T21:26:03.717690+00:00"
 }
