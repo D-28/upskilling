@@ -152,6 +152,14 @@
       "title_hash": "f227d0722f15",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "415333925118": {
+      "canonical_url": "https://mistral.ai/products/vibe",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-05T21:13:04.326412+00:00",
+      "title_hash": "3137a56d81f6",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "470a905d1d5d": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0-alpha.2.1",
       "content_hash": "",
@@ -407,6 +415,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "a600aade8617",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "88329a5d803f": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/4/talk-python",
+      "content_hash": "db0fde652ea9",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-05T21:13:04.326412+00:00",
+      "title_hash": "b7d6ba2380ac",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "895b540db6a8": {
       "canonical_url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification",
@@ -720,6 +736,14 @@
       "title_hash": "b6594102d52e",
       "verdict": "ALREADY_COVERED"
     },
+    "d5586bff1aad": {
+      "canonical_url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "content_hash": "f3dfc15f033b",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-05T21:13:04.326412+00:00",
+      "title_hash": "b2d3231d0a28",
+      "verdict": "MARKETING_REBRAND"
+    },
     "d7fc64141297": {
       "canonical_url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
       "content_hash": "",
@@ -818,5 +842,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-04T21:26:03.717690+00:00"
+  "updated_at": "2026-12-05T21:13:04.326412+00:00"
 }
