@@ -112,3 +112,15 @@ Append-only log of Stage 3 (`gemini-4-neon`, `HIGH`) systemic coherence decision
 - **Staff SWE / FDE Takeaway:** Staff SWEs and FDEs prevent agent-induced environment damage by standardizing executable harness contracts. Read-only doctor checks, isolation rules, and PID-scoped cleanup let teams run parallel agents safely. Explicit stand-in gap lists stop local container proofs from hiding production deployment failures.
 
 ---
+
+<!-- radar-audit: 2026-W49 run_at: 2026-12-06T21:09:48.140498+00:00 -->
+## 2026-W49 — `REJECT_ALL` (2026-12-06)
+
+- **Run Timestamp:** `2026-12-06T21:09:48.140498+00:00` · **Mode:** `observe` · **Route:** `weekly-coherence-gate`
+- **Executive Summary:** Stage 3 rejects the sole candidate. Truss is a nine-commit prototype language with zero production adoption. Its core economic trade-off already exists in `playbooks/verification-engineering.md`. Adding a watch-list note bloats the repository attention budget and targets the wrong playbook.
+
+| Item ID | Title | Verdict | Systemic Poisons | Related IDs | Affected Files | Rationale |
+|---|---|---|---|---|---|---|
+| `5cfa55849fae` | Truss: A programming language optimized for agent-written software | `REJECT_ENTROPY` | `attention_budget_poison, cross_file_disharmony` | `-` | `playbooks/programmatic-tooling-mcp.md, playbooks/verification-engineering.md` | Truss is an early nine-commit prototype without production adoption. Adding a passive radar note triggers attention budget poison and sharpens zero invariants. Targeting `playbooks/programmatic-tooling-mcp.md` also creates cross-file disharmony. That playbook covers programmatic tool calling and MCP security, not language verification. `playbooks/verification-engineering.md` already captures spending upfront tokens for cheap deterministic checks. |
+
+---

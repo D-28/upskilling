@@ -32,6 +32,14 @@
       "title_hash": "a910b96ac293",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "09824f11674c": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/5/datasette-llm",
+      "content_hash": "cee7c3198d7a",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-06T21:09:48.140498+00:00",
+      "title_hash": "f1a66b40f507",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "0e9fb0eb84f1": {
       "canonical_url": "https://deepmind.google/blog/introducing-alphaproof-code",
       "content_hash": "",
@@ -592,6 +600,14 @@
       "title_hash": "3dbf2345ae69",
       "verdict": "MODEL_RELEASE_FLUFF"
     },
+    "9d0b38f89731": {
+      "canonical_url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-06T21:09:48.140498+00:00",
+      "title_hash": "cd32c1545193",
+      "verdict": "MARKETING_REBRAND"
+    },
     "9e4ae7f8dcf4": {
       "canonical_url": "https://simonwillison.net/2026/Nov/27/datasette-charts",
       "content_hash": "9da413743370",
@@ -695,6 +711,14 @@
       "first_seen_at": "2026-11-27T21:52:30.929789+00:00",
       "title_hash": "6a9f772f8385",
       "verdict": "MARKETING_REBRAND"
+    },
+    "bca1cbf98923": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/5/datasette-agent",
+      "content_hash": "42f3b8f06b50",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-06T21:09:48.140498+00:00",
+      "title_hash": "3f876900f5e6",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "c19aa18de1b8": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.7",
@@ -842,5 +866,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-05T21:13:04.326412+00:00"
+  "updated_at": "2026-12-06T21:09:48.140498+00:00"
 }
