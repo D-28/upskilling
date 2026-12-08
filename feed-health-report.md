@@ -1,6 +1,6 @@
 # Radar Feed Health & Pruning Report
 
-- **Generated:** `2026-12-08T02:52:28.151567+00:00`
+- **Generated:** `2026-12-08T14:10:16.342948+00:00`
 - **Evaluation Window:** Last `90` days
 
 ## Per-Feed Telemetry

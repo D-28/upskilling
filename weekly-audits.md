@@ -124,3 +124,15 @@ Append-only log of Stage 3 (`gemini-4-neon`, `HIGH`) systemic coherence decision
 | `5cfa55849fae` | Truss: A programming language optimized for agent-written software | `REJECT_ENTROPY` | `attention_budget_poison, cross_file_disharmony` | `-` | `playbooks/programmatic-tooling-mcp.md, playbooks/verification-engineering.md` | Truss is an early nine-commit prototype without production adoption. Adding a passive radar note triggers attention budget poison and sharpens zero invariants. Targeting `playbooks/programmatic-tooling-mcp.md` also creates cross-file disharmony. That playbook covers programmatic tool calling and MCP security, not language verification. `playbooks/verification-engineering.md` already captures spending upfront tokens for cheap deterministic checks. |
 
 ---
+
+<!-- radar-audit: 2026-W50 run_at: 2026-12-08T14:09:40.231097+00:00 -->
+## 2026-W50 — `REJECT_ALL` (2026-12-08)
+
+- **Run Timestamp:** `2026-12-08T14:09:40.231097+00:00` · **Mode:** `observe` · **Route:** `fast-lane`
+- **Executive Summary:** Stage 3 rejects the single candidate because it lacks architectural substance. The captured X post contains only a promotional link, login boilerplate, and brief replies. Adding this teaser would bloat the repository attention budget without sharpening any invariant. Fetch the canonical target page directly if it publishes concrete technical mechanisms.
+
+| Item ID | Title | Verdict | Systemic Poisons | Related IDs | Affected Files | Rationale |
+|---|---|---|---|---|---|---|
+| `4a5d7fd19fea` | Simon on X: "Meet your cleaner: https://t.co/3tzXPKa4hg" / X | `REJECT_ENTROPY` | `attention_budget_poison` | `-` | `-` | The captured X post provides only a one-line teaser linking to stitch.google.com/loop/. Most of the payload consists of X login chrome and three short social replies. It contains no technical architecture, code, evaluation data, or operational failure modes. Recording this stub triggers attention_budget_poison without adding durable engineering value. Re-submit the canonical destination page only if it documents verifiable patterns. |
+
+---
