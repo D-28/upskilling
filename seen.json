@@ -8,6 +8,14 @@
       "title_hash": "e0316969a3bf",
       "verdict": "ALREADY_COVERED"
     },
+    "0289ac04b719": {
+      "canonical_url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-08T02:51:57.018204+00:00",
+      "title_hash": "2f6d5430ff4b",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "02e27935986c": {
       "canonical_url": "https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you",
       "content_hash": "",
@@ -15,6 +23,14 @@
       "first_seen_at": "2026-11-24T17:19:24.307049+00:00",
       "title_hash": "abf680f31a64",
       "verdict": "MARKETING_REBRAND"
+    },
+    "03ca4b746f60": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+      "content_hash": "0acd91ded344",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-08T02:51:57.018204+00:00",
+      "title_hash": "baacb1bbf9c5",
+      "verdict": "ALREADY_COVERED"
     },
     "06d2d06f2b70": {
       "canonical_url": "https://www.pandex.io/",
@@ -96,6 +112,22 @@
       "title_hash": "e65e5eac2bb9",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "1f700d41f830": {
+      "canonical_url": "https://news.ycombinator.com/item?id=50796504",
+      "content_hash": "399ad972cdac",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-08T02:51:57.018204+00:00",
+      "title_hash": "5b7f730974cf",
+      "verdict": "MARKETING_REBRAND"
+    },
+    "24c259f4c9d0": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/6/datasette-apps",
+      "content_hash": "933d56da2f4c",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-08T02:51:57.018204+00:00",
+      "title_hash": "178a66762f91",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "2776fbf561bb": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0-alpha.2",
       "content_hash": "",
@@ -103,6 +135,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "c8a3dc143862",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "28c43d2154a2": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells",
+      "content_hash": "106b0891f238",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-08T02:51:57.018204+00:00",
+      "title_hash": "4acd84660978",
+      "verdict": "ALREADY_COVERED"
     },
     "2f60e884dd61": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.171.0-alpha.13",
@@ -312,6 +352,14 @@
       "title_hash": "c019d837de73",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "6a8fb3d375a1": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/7/transcribe-2",
+      "content_hash": "21e54181d6e0",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-08T02:51:57.018204+00:00",
+      "title_hash": "83c80c6e0353",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "6b2d356ac9f7": {
       "canonical_url": "https://simonwillison.net/2026/Nov/18/datasette-arrows",
       "content_hash": "9d45cc45160b",
@@ -350,6 +398,14 @@
       "feed_id": "openai-news",
       "first_seen_at": "2026-11-24T22:57:31.250535+00:00",
       "title_hash": "a703d13085ee",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
+    "7945d83fb147": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/7/llm",
+      "content_hash": "388d4b4c08f8",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-08T02:51:57.018204+00:00",
+      "title_hash": "6dba32116d76",
       "verdict": "MODEL_RELEASE_FLUFF"
     },
     "7e2258c27f96": {
@@ -866,5 +922,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-06T21:09:48.140498+00:00"
+  "updated_at": "2026-12-08T02:51:57.018204+00:00"
 }
