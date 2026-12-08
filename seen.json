@@ -376,6 +376,14 @@
       "title_hash": "ee00f9f61f08",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "6e720a665ec5": {
+      "canonical_url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+      "content_hash": "7045fd370740",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-08T23:58:27.441588+00:00",
+      "title_hash": "7a7a81099cbb",
+      "verdict": "MARKETING_REBRAND"
+    },
     "6f0fb0223e38": {
       "canonical_url": "https://simonwillison.net/2026/Nov/17/datasette-lite",
       "content_hash": "81c10f9ceb3e",
@@ -664,6 +672,14 @@
       "title_hash": "cd32c1545193",
       "verdict": "MARKETING_REBRAND"
     },
+    "9d9823e93f22": {
+      "canonical_url": "https://openai.com/index/millennium-expands-openai-access",
+      "content_hash": "2e682df4d238",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-08T23:58:27.441588+00:00",
+      "title_hash": "031373f3da13",
+      "verdict": "MARKETING_REBRAND"
+    },
     "9e4ae7f8dcf4": {
       "canonical_url": "https://simonwillison.net/2026/Nov/27/datasette-charts",
       "content_hash": "9da413743370",
@@ -840,6 +856,14 @@
       "title_hash": "fcb71d2d9251",
       "verdict": "ALREADY_COVERED"
     },
+    "dd3328d3d7bf": {
+      "canonical_url": "https://news.ycombinator.com/item?id=50808749",
+      "content_hash": "669f35a555e2",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-08T23:58:27.441588+00:00",
+      "title_hash": "37f1a1f1e126",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "dd91bbeb33a5": {
       "canonical_url": "https://simonwillison.net/2026/Nov/30/week-progress",
       "content_hash": "1ea016b551d8",
@@ -880,12 +904,28 @@
       "title_hash": "c49eba63b183",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "ed1489c8631c": {
+      "canonical_url": "https://openai.com/index/vulnerability-response-with-ai",
+      "content_hash": "0269043beab9",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-08T23:58:27.441588+00:00",
+      "title_hash": "9f42ab7deca8",
+      "verdict": "MARKETING_REBRAND"
+    },
     "efe8350e6f16": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.1",
       "content_hash": "",
       "feed_id": "openai-codex-releases",
       "first_seen_at": "2026-11-24T17:19:24.307049+00:00",
       "title_hash": "3dccbaa84f11",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
+    "f1ebec7dc1c0": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+      "content_hash": "d582dc15cb2b",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-08T23:58:27.441588+00:00",
+      "title_hash": "d5c4c9ac4e29",
       "verdict": "MODEL_RELEASE_FLUFF"
     },
     "f3d370a5121a": {
@@ -922,5 +962,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-08T02:51:57.018204+00:00"
+  "updated_at": "2026-12-08T23:58:27.441588+00:00"
 }
