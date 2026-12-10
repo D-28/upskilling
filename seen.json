@@ -32,6 +32,14 @@
       "title_hash": "baacb1bbf9c5",
       "verdict": "ALREADY_COVERED"
     },
+    "05efa4d4d0c6": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac",
+      "content_hash": "646a72bd51f0",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-10T04:00:22.332452+00:00",
+      "title_hash": "4728f53410cd",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "06d2d06f2b70": {
       "canonical_url": "https://www.pandex.io/",
       "content_hash": "",
@@ -216,6 +224,14 @@
       "title_hash": "11dacd1658fe",
       "verdict": "MODEL_RELEASE_FLUFF"
     },
+    "4c4af2f7b88d": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+      "content_hash": "5b85806cd7ed",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-10T04:00:22.332452+00:00",
+      "title_hash": "89253cf2b10f",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "4cc1e304d768": {
       "canonical_url": "https://github.blog/changelog/2026-11-17-monitor-github-copilot-activity-through-microsoft-agent-365",
       "content_hash": "8121a379fe21",
@@ -319,6 +335,14 @@
       "first_seen_at": "2026-11-25T22:16:45.346467+00:00",
       "title_hash": "59edebcebb63",
       "verdict": "MARKETING_REBRAND"
+    },
+    "630bf4340110": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/9/datasette-llama-server",
+      "content_hash": "8e23f04a565a",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-10T04:00:22.332452+00:00",
+      "title_hash": "81095132a0cb",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "638751a4bc9c": {
       "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
@@ -784,6 +808,14 @@
       "title_hash": "6a9f772f8385",
       "verdict": "MARKETING_REBRAND"
     },
+    "ba565683dff6": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga",
+      "content_hash": "c58b004b73d3",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-10T04:00:22.332452+00:00",
+      "title_hash": "1f0a25e6be5d",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "bca1cbf98923": {
       "canonical_url": "https://simonwillison.net/2026/Dec/5/datasette-agent",
       "content_hash": "42f3b8f06b50",
@@ -823,6 +855,14 @@
       "first_seen_at": "2026-12-01T03:41:55.614137+00:00",
       "title_hash": "546a88efca3f",
       "verdict": "MODEL_RELEASE_FLUFF"
+    },
+    "d07834eb3d56": {
+      "canonical_url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "content_hash": "ed14ef787bc0",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-10T04:00:22.332452+00:00",
+      "title_hash": "451dce3c2f08",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "d1a8a8c302ae": {
       "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332",
@@ -912,6 +952,14 @@
       "title_hash": "9f42ab7deca8",
       "verdict": "MARKETING_REBRAND"
     },
+    "ef941f27734b": {
+      "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+      "content_hash": "e5c07a98957e",
+      "feed_id": "openai-codex-releases",
+      "first_seen_at": "2026-12-10T04:00:22.332452+00:00",
+      "title_hash": "db4fba6162d4",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "efe8350e6f16": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.1",
       "content_hash": "",
@@ -935,6 +983,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "50f21844c0fc",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "f85627619834": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/9/running-local-llms",
+      "content_hash": "c4eb2e239702",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-10T04:00:22.332452+00:00",
+      "title_hash": "3866fb00139a",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "faf08ecbdbee": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0-alpha.3",
@@ -962,5 +1018,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-08T23:58:27.441588+00:00"
+  "updated_at": "2026-12-10T04:00:22.332452+00:00"
 }
