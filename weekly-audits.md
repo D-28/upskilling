@@ -136,3 +136,15 @@ Append-only log of Stage 3 (`gemini-4-neon`, `HIGH`) systemic coherence decision
 | `4a5d7fd19fea` | Simon on X: "Meet your cleaner: https://t.co/3tzXPKa4hg" / X | `REJECT_ENTROPY` | `attention_budget_poison` | `-` | `-` | The captured X post provides only a one-line teaser linking to stitch.google.com/loop/. Most of the payload consists of X login chrome and three short social replies. It contains no technical architecture, code, evaluation data, or operational failure modes. Recording this stub triggers attention_budget_poison without adding durable engineering value. Re-submit the canonical destination page only if it documents verifiable patterns. |
 
 ---
+
+<!-- radar-audit: 2026-W50 run_at: 2026-12-10T04:04:10.169944+00:00 -->
+## 2026-W50 — `REJECT_ALL` (2026-12-10)
+
+- **Run Timestamp:** `2026-12-10T04:04:10.169944+00:00` · **Mode:** `observe` · **Route:** `fast-lane`
+- **Executive Summary:** Stage 3 rejects all candidates. Item f4ba308136b5 is an unresolved X post stub lacking the linked claude.dev article text. The payload contains only announcement copy, login chrome, and noisy replies. Submit the canonical claude.dev blog URL directly to audit the actual harness anti-patterns and skill.
+
+| Item ID | Title | Verdict | Systemic Poisons | Related IDs | Affected Files | Rationale |
+|---|---|---|---|---|---|---|
+| `f4ba308136b5` | ClaudeDevs on X: "Our new blog post covers common agent harness anti-patterns that can limit Claude's performance. We... | `REJECT_ENTROPY` | `attention_budget_poison` | `-` | `playbooks/harness-loop-graph.md` | The fetched body captures only an X announcement stub, login chrome, and unrelated replies. It omits the actual claude.dev blog post and skill contents. Synthesizing from an announcement teaser adds zero concrete invariants and bloats attention budget. Playbook playbooks/harness-loop-graph.md already covers core harness anti-patterns. Submit the canonical claude.dev URL directly to audit the real post. |
+
+---
