@@ -68,13 +68,14 @@ Never lock a multi-step engineering workflow onto a single expensive model (`[F]
    - **Reset session** (stay in the Smart Zone `[G]`, fresh cache prefix).
    - Phase 2 (Balanced tier + Medium effort): Execute each ticket cleanly with `/verify` (`[B]`, `[G]`).
 3. **Keep noisy outputs out of the cached prefix:** Large raw tool outputs poison both attention (`[G]`) and cache reuse—filter them externally (`[D]`).
+4. **Measure Harness Cost Alongside Accuracy (`Model × Effort × Harness`):** Capable frontier models silently work around clumsy multi-tool harnesses by burning extra turns and tokens, hiding up to ~2x cost and cache-hit gaps behind identical pass rates. Instrument **tokens/task, USD/task, turns/task, and prompt-cache hit rate** whenever comparing harnesses or shipping a new model tier.
 
 ---
 
 ## 5. Career Application Checklist
 
 - **Staff SWE (Team Defaults):** Establish shared defaults so engineers don't burn quota running frontier tiers on mechanical search/formatting, while ensuring architectural specs use high-reasoning passes before ticket fan-out (`[F]`, `[G]`).
-- **FDE / FDSE (Production Economics):** Instrument cost-per-resolved-task across Model × Effort pairs, keep prompt caches warm with stable system prefixes, and push subagent/extraction calls onto fast models before optimizing prompts (`[F]`).
+- **FDE / FDSE (Production Economics):** Instrument cost-per-resolved-task, turns/task, and cache hit rate across `Model × Effort × Harness` matrices, keep prompt caches warm with stable system prefixes, and push subagent/extraction calls onto fast models before optimizing prompts (`[F]`).
 
 ---
 
