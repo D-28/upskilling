@@ -23,15 +23,22 @@ Use this skill when a code change is ready to verify or before opening a PR. Als
    - What user flow, API contract, or invariant must hold?
    - If fixing a bug: verify you have a check/repro that **fails without the fix** and **passes with it**.
 
-### Step 2: Run Cheap Deterministic Checks First
-Run the repository's fast checks (typecheck, lint, build, targeted unit/property tests) before spinning up heavier E2E harnesses. Fix obvious syntax/type errors immediately.
+### Step 2: Run Preflight & Cheap Deterministic Checks First
+1. If the repo provides a read-only `doctor` preflight check, run it first.
+2. Run fast deterministic checks (typecheck, lint, build, targeted unit/property tests) before booting E2E harnesses.
+3. Fix obvious syntax or type errors immediately.
 
 ### Step 3: Execute End-to-End Runtime Verification
-Pick the runtime harness matching the change:
-- **Web UI:** Boot the dev or preview server and drive the real user flow via browser tooling (`CDP`). Check console errors, network status, and rendered state.
-- **Backend / API:** Start the local server cleanly (or use an ephemeral test harness). Send real HTTP/RPC requests asserting status codes, payloads, and persisted side effects.
-- **CLI / Library:** Execute the actual CLI binary/entrypoint against realistic inputs and inspect exit codes, stdout/stderr, and generated files.
-- **Data / Migrations / Rewrites:** Run **property-based tests** (`fast-check`, `Hypothesis`, `proptest` for round-trip, invariants, idempotency, equivalence). For migrations, run **differential checks** comparing old vs. new output on sampled inputs.
+1. If an existing instance is shared or non-isolated, refuse to double-drive it.
+2. Boot from a clean state to usable app readiness, not just an open port.
+3. Pick the runtime harness matching the change:
+   - **Web UI:** Drive the real user flow via browser tooling (`CDP`) and inspect console, network, and DOM state.
+   - **Backend / API:** Send real HTTP/RPC requests to an ephemeral server and assert status codes, payloads, and persisted side effects.
+   - **CLI / Library:** Execute the actual binary against realistic inputs and inspect exit codes, stdout, stderr, and output files.
+   - **Data / Migrations / Rewrites:** Run **property-based tests** (`fast-check`, `Hypothesis`, `proptest`) or **differential checks** comparing old and new outputs.
+4. Verify dry-run boundaries by inspecting generated files, network calls, and git refs.
+5. Kill only run-owned PIDs on both pass and fail.
+6. Confirm proof artifacts survive teardown before reporting results.
 
 ### Step 4: Repair Loop with Structured Feedback (Max 3 Rounds)
 Track a `dead_ends` list across attempts. On any failure, record:
@@ -51,6 +58,7 @@ DEAD ENDS   <approaches already tried that failed>
 When escalating, stop editing code and report the exact `FAILED / EXPECTED / SAW / DEAD ENDS` state. State what missing tool, visibility, or human decision is blocking progress.
 
 ### Step 5: Emit Verification Evidence
+List any stand-in versus target environment deltas as `UNCONFIRMED` under `Gaps / Not Verified`.
 Output a concise evidence summary (never just "all tests pass"):
 
 ```markdown

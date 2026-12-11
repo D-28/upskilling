@@ -68,8 +68,8 @@ Don't read the repo front-to-back like a textbook—build the core mental frame 
 | **[`playbooks/harness-loop-graph.md`](playbooks/harness-loop-graph.md)** | 3-layer agent architecture, `STE-80` instruction grammar, diagnostics, Undo-Price Gating | A, C, E, H |
 | **[`playbooks/verification-engineering.md`](playbooks/verification-engineering.md)** | Test hierarchy, anti-gaming review setup, empirical rule evals, 4-Level Understanding Ladder | B, C, G, H |
 | **[`playbooks/model-effort-economics.md`](playbooks/model-effort-economics.md)** | Capability vs. effort tuning, cache hygiene, tiered routing | F, G |
-| **[`playbooks/programmatic-tooling-mcp.md`](playbooks/programmatic-tooling-mcp.md)** | Code Mode / workflow scripts, MCP security, Brain/Hands runtimes | D, E, G |
-| **[`skills/verify/SKILL.md`](skills/verify/SKILL.md)** | Portable runtime E2E verification loop with 3-strike escalation | B, C |
+| **[`playbooks/programmatic-tooling-mcp.md`](playbooks/programmatic-tooling-mcp.md)** | Code Mode / workflow scripts, Agent-Native CLI contract, MCP security, Brain/Hands runtimes | D, E, G |
+| **[`skills/verify/SKILL.md`](skills/verify/SKILL.md)** | Portable runtime E2E verification loop with lifecycle/isolation contracts and 3-strike escalation | B, C |
 | **[`skills/grill-to-spec/SKILL.md`](skills/grill-to-spec/SKILL.md)** | Socratic grill → `GLOSSARY.md` + ADRs + spec + tracer-bullet slices | G |
 | **[`skills/diff-review/SKILL.md`](skills/diff-review/SKILL.md)** | Base-branch `REVIEW.md` + diff-triggered checklist reviewer | B |
 | **[`skills/ste-clarity/SKILL.md`](skills/ste-clarity/SKILL.md)** | Two-way `STE-80` clarity & Karpathy's 4-Level Understanding Ladder (`text → diagram → HTML → animation`) | H, B, C |
