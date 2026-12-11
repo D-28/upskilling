@@ -91,6 +91,22 @@ def current_iso_week(now: datetime | None = None) -> str:
     return f"{iso.year}-W{iso.week:02d}"
 
 
+def normalize_run_mode(raw_mode: str, *, dry_run: bool = False) -> str:
+    """Map user-friendly binary mode names (`live`/`dry-run`) to canonical internal modes."""
+    if dry_run:
+        return "observe"
+    cleaned = raw_mode.strip().lower()
+    if cleaned in ("live", "prod", "enforce"):
+        return "enforce"
+    if cleaned in ("dry-run", "dry_run", "nonprod", "test", "observe"):
+        return "observe"
+    if cleaned == "bootstrap":
+        return "bootstrap"
+    raise ValueError(
+        f"Unsupported radar mode '{raw_mode}'. Use 'live', 'dry-run', 'enforce', 'observe', or 'bootstrap'."
+    )
+
+
 def _record_stage_error(
     result: RunResult,
     *,
@@ -503,7 +519,7 @@ def run_pipeline(
     pending: PendingCandidatesState | None = None,
     health: FeedHealthState | None = None,
     registry: FeedRegistry | None = None,
-    mode: str = "observe",
+    mode: str = "enforce",
     fast_lane_url: str | None = None,
     force: bool = False,
     run_coherence_gate: bool | None = None,
@@ -514,6 +530,7 @@ def run_pipeline(
     now: datetime | None = None,
 ) -> RunResult:
     """Execute Stage 0 -> Stage 1 -> Survivor Enricher -> Stage 2 -> Buffer / Weekly Gate."""
+    mode = normalize_run_mode(mode)
     run_dt = now or datetime.now(UTC)
     run_at = run_dt.isoformat()
     iso_week = current_iso_week(run_dt)
@@ -862,6 +879,9 @@ def run_pipeline(
                 staged.sort(key=lambda s: s.score, reverse=True)
                 result.staged_items = staged
                 result.has_high_signal = any(s.disposition == "HIGH_SIGNAL" for s in staged)
+                if mode == "observe" and effective_coherence_gate and qualifying_survivors:
+                    qualifying_survivors.sort(key=lambda s: s.score, reverse=True)
+                    result.buffered_items = qualifying_survivors
             else:
                 result.staged_items = []
                 result.has_high_signal = False
@@ -1044,12 +1064,16 @@ def _cmd_run(args: argparse.Namespace) -> int:
             offline_candidates = [CandidateItem.model_validate(item) for item in raw]
 
         gate_flag = getattr(args, "run_coherence_gate", None)
+        effective_mode = normalize_run_mode(
+            args.mode,
+            dry_run=bool(getattr(args, "dry_run", False)),
+        )
         result = run_pipeline(
             config,
             seen=seen,
             pending=pending,
             health=health,
-            mode=args.mode,
+            mode=effective_mode,
             fast_lane_url=args.url or None,
             force=bool(getattr(args, "force", False)),
             run_coherence_gate=gate_flag,
@@ -1173,7 +1197,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_run = sub.add_parser(
         "run", help="Run Stage 0 -> Stage 1 -> Stage 2 -> Stage 3 pipeline (read-only Job 1)."
     )
-    p_run.add_argument("--mode", choices=["observe", "enforce", "bootstrap"], default="observe")
+    p_run.add_argument(
+        "--mode",
+        choices=["live", "dry-run", "enforce", "observe", "bootstrap"],
+        default="live",
+        help="Run mode: 'live' (default; alias 'enforce') stages weekly Draft PRs; 'dry-run' (alias 'observe') logs Job Summary only.",
+    )
+    p_run.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Dry-run / test mode (alias for --mode dry-run; logs Job Summary without opening Draft PRs or clearing pending buffer).",
+    )
     p_run.add_argument("--seen-path", default="", help="Path to seen.json from radar-state.")
     p_run.add_argument(
         "--pending-path",
