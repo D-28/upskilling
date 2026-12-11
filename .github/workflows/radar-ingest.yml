@@ -73,7 +73,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: uv sync --no-dev
+        run: uv sync --no-dev --frozen
 
       - name: Run Stage 0 -> Stage 1 -> Survivor Enricher -> Stage 2 -> Stage 3
         env:
@@ -91,7 +91,7 @@ jobs:
           GITHUB_EVENT_NAME_EFFECTIVE: ${{ github.event_name }}
         run: |
           mkdir -p .radar-out
-          CMD=(uv run python -m scripts.radar.cli run
+          CMD=(uv run --no-sync python -m scripts.radar.cli run
             --mode "$RADAR_MODE_EFFECTIVE"
             --output .radar-out/run-result.json
             --summary-out .radar-out/summary.md)
@@ -157,7 +157,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: uv sync --no-dev
+        run: uv sync --no-dev --frozen
 
       - name: Prepare orphan radar-state worktree
         run: |
@@ -174,7 +174,7 @@ jobs:
       - name: Apply validated run-result to radar-state (and compute staging need)
         id: apply
         run: |
-          uv run python -m scripts.radar.cli apply-state \
+          uv run --no-sync python -m scripts.radar.cli apply-state \
             --run-result .radar-out/run-result.json \
             --seen-path /tmp/radar-state-wt/seen.json \
             --health-path /tmp/radar-state-wt/feed-health.json \
@@ -187,25 +187,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          uv run python -m scripts.radar.reconcile_prs reconcile \
+          uv run --no-sync python -m scripts.radar.reconcile_prs reconcile \
             --repo-root . \
             --health-path /tmp/radar-state-wt/feed-health.json \
             --report-out /tmp/radar-state-wt/feed-health-report.md \
             --summary-out "$GITHUB_STEP_SUMMARY" \
             --allow-gh-failure
-
-      - name: Persist updated state to orphan radar-state branch
-        run: |
-          git -C /tmp/radar-state-wt config user.name "github-actions[bot]"
-          git -C /tmp/radar-state-wt config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C /tmp/radar-state-wt add seen.json feed-health.json pending-candidates.json feed-health-report.md
-          if [ -f /tmp/radar-state-wt/weekly-audits.md ]; then
-            git -C /tmp/radar-state-wt add weekly-audits.md
-          fi
-          if ! git -C /tmp/radar-state-wt diff --cached --quiet; then
-            git -C /tmp/radar-state-wt commit -m "chore(radar-state): update seen, pending buffer, audits, and feed telemetry"
-            git -C /tmp/radar-state-wt push origin radar-state
-          fi
 
       - name: Stage rolling weekly Draft PR (live mode & Stage 3 APPROVE_SYNTHESIS only)
         if: steps.apply.outputs.mode == 'enforce' && steps.apply.outputs.stage3_decision == 'APPROVE_SYNTHESIS' && steps.apply.outputs.staged_count != '0'
@@ -214,7 +201,7 @@ jobs:
           ISO_WEEK: ${{ steps.apply.outputs.iso_week }}
           HAS_HIGH_SIGNAL: ${{ steps.apply.outputs.has_high_signal }}
         run: |
-          uv run python -m scripts.radar.reconcile_prs choose-branch \
+          uv run --no-sync python -m scripts.radar.reconcile_prs choose-branch \
             --iso-week "$ISO_WEEK" \
             --output-file /tmp/radar-branch-info.json
           BRANCH=$(python3 -c 'import json; print(json.load(open("/tmp/radar-branch-info.json"))["branch"])')
@@ -234,7 +221,7 @@ jobs:
           fi
 
           # Render strictly into radar/YYYY-Www-digest.md without double-counting state
-          uv run python -m scripts.radar.cli apply-state \
+          uv run --no-sync python -m scripts.radar.cli apply-state \
             --run-result .radar-out/run-result.json \
             --seen-path /tmp/radar-state-wt/seen.json \
             --health-path /tmp/radar-state-wt/feed-health.json \
@@ -278,4 +265,17 @@ jobs:
               PR_ARGS+=(--label "high-signal")
             fi
             gh pr create "${PR_ARGS[@]}"
+          fi
+
+      - name: Persist updated state to orphan radar-state branch
+        run: |
+          git -C /tmp/radar-state-wt config user.name "github-actions[bot]"
+          git -C /tmp/radar-state-wt config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/radar-state-wt add seen.json feed-health.json pending-candidates.json feed-health-report.md
+          if [ -f /tmp/radar-state-wt/weekly-audits.md ]; then
+            git -C /tmp/radar-state-wt add weekly-audits.md
+          fi
+          if ! git -C /tmp/radar-state-wt diff --cached --quiet; then
+            git -C /tmp/radar-state-wt commit -m "chore(radar-state): update seen, pending buffer, audits, and feed telemetry"
+            git -C /tmp/radar-state-wt push origin radar-state
           fi

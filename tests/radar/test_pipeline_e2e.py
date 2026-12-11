@@ -2613,6 +2613,15 @@ def test_workflow_radar_ingest_hygiene_and_privilege_separation() -> None:
     assert 'if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then' in workflow_text
     # Job 2 posts a PR comment when updating an already-open weekly PR (non-fatal warning on comment error)
     assert 'gh pr comment "$BRANCH" --body-file /tmp/radar-pr-body.md ||' in workflow_text
+    # Committed uv.lock + --frozen/--no-sync prevents uv from creating untracked uv.lock on Harness Wall 2
+    assert (REPO_ROOT / "uv.lock").is_file()
+    assert "uv sync --no-dev --frozen" in workflow_text
+    assert "uv sync --no-dev\n" not in workflow_text
+    assert "uv run python " not in workflow_text
+    # Persist updated state to radar-state only after Draft PR staging succeeds
+    assert workflow_text.index("Stage rolling weekly Draft PR") < workflow_text.index(
+        "Persist updated state to orphan radar-state branch"
+    )
 
 
 def test_combined_fast_lane_with_coherence_gate_and_90d_window_expiry() -> None:
