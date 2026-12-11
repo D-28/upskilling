@@ -46,7 +46,7 @@
       "last_merged_at": "",
       "last_success_at": "",
       "stage1_survivors": 0,
-      "stage2_staged": 1
+      "stage2_staged": 2
     },
     "github-copilot-changelog": {
       "consecutive_fetch_errors": 0,
@@ -148,6 +148,18 @@
   "reconciled_prs": [],
   "schema_version": 1,
   "unsubscribed_domain_hits": {
+    "claude.dev": {
+      "approved_dates": [
+        "2026-12-11T04:24:15.016080+00:00"
+      ],
+      "approved_item_ids": [
+        "f00e832cfc9d"
+      ],
+      "discovered_feed_url": "https://claude.dev/rss.xml",
+      "merged_dates": [],
+      "merged_item_ids": [],
+      "source_class": "serial_publisher"
+    },
     "github.com/cursor/plugins": {
       "approved_dates": [
         "2026-12-02T03:51:52.871580+00:00"
@@ -161,5 +173,5 @@
       "source_class": "one_off_artifact"
     }
   },
-  "updated_at": "2026-12-10T04:04:10.169944+00:00"
+  "updated_at": "2026-12-11T04:24:15.016080+00:00"
 }

@@ -968,6 +968,14 @@
       "title_hash": "3dccbaa84f11",
       "verdict": "MODEL_RELEASE_FLUFF"
     },
+    "f00e832cfc9d": {
+      "canonical_url": "https://claude.dev/blog/unhobbling-agent-harnesses",
+      "content_hash": "ab371a10ec67",
+      "feed_id": "fast-lane",
+      "first_seen_at": "2026-12-11T04:24:15.016080+00:00",
+      "title_hash": "33742370f52a",
+      "verdict": "STAGE3:APPROVE_SYNTHESIS"
+    },
     "f1ebec7dc1c0": {
       "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
       "content_hash": "d582dc15cb2b",
@@ -1018,5 +1026,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-10T04:00:22.332452+00:00"
+  "updated_at": "2026-12-11T04:24:15.016080+00:00"
 }
