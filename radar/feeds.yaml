@@ -53,6 +53,16 @@ feeds:
     max_items: 10
     notes: Anthropic has no official RSS feed; hourly community XML mirror treated as untrusted input.
 
+  - id: claude-dev-blog
+    name: Claude.dev Engineering Blog
+    type: rss
+    url: https://claude.dev/rss.xml
+    source_domains:
+      - claude.dev
+    category: vendor
+    max_items: 10
+    notes: Official claude.dev engineering blog; low-volume RSS feed, no keyword gate needed (added as manual exception).
+
   - id: claude-code-releases
     name: Claude Code GitHub Releases
     type: github_releases

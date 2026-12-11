@@ -23,11 +23,16 @@ Before picking test types, avoid two agent-hostile traps (`[B]`):
 Invest heavily in these three verification layers:
 
 ### A. End-to-End (E2E) Runtime Tests — *Priority #1* (`[B]`)
-Unit tests can easily pass while the real user flow is completely broken—because unit mocks share the same misunderstandings as the agent that wrote the code (`[B]`). E2E tests exercise the real feature end to end (add item → checkout → confirmation), making them hard to game and giving concrete visual/DOM/API error evidence.
+Unit tests share the author's blind spots, so they often pass while real user flows fail (`[B]`). E2E tests exercise the real feature end to end (add item → checkout → confirmation), producing hard-to-game DOM, API, and side-effect evidence.
 
 - **Give the agent hands and eyes:** Use Chrome DevTools Protocol (CDP) / browser tools for web UI, mobile MCP simulators for iOS/Android, computer-use for desktop, or local server + real HTTP requests for backends (`[B]`).
-- **Feature map rubric:** Maintain a plain user-perspective map (routes, selectors, shortcuts, expected outcomes) so the agent knows what "working" looks like (`[B]`).
-- **Codify it in a `verify` skill:** Put repo-local verification instructions in a `verify` skill (e.g., [`skills/verify/SKILL.md`](../skills/verify/SKILL.md)) and stress-test it until booting and smoke-testing the app is fast and rock solid (`[B]`).
+- **Repo-Local Verification Harness Contract:** Codify verification in [`skills/verify/SKILL.md`](../skills/verify/SKILL.md) as executable infrastructure mapped along **5 discovery axes** (*Surface, Run, Drive, Observe, Isolate*) with **6 parts**:
+  1. **Launch:** Boot from a clean/empty data directory to usable app readiness, not just an open port.
+  2. **Doctor:** Run a read-only preflight check before mutating or driving state.
+  3. **Drive:** Interact via semantic handles (routes, selectors, CLI commands, API endpoints).
+  4. **Evidence:** Assert real persisted/network/DOM side effects that survive teardown.
+  5. **Cleanup:** Kill only run-owned PIDs on both pass and fail; never kill by process name or share/double-drive non-isolated sessions.
+  6. **Helpers & Feature Maps:** Keep modular, on-demand feature maps where missing seed preconditions fail explicitly into Gotchas, and run **one live E2E dry run** before handoff with stand-in environment deltas tagged `UNCONFIRMED`.
 
 ### B. Property-Based Tests (`[B]`)
 Normal unit tests only check cases the author (or agent) remembered to imagine. Property tests state an invariant that must hold for **any** valid input, then let a library (`fast-check` for TS/JS, `Hypothesis` for Python, `proptest` for Rust) hammer the code with thousands of randomized, agent-independent edge cases (`[B]`):
@@ -60,7 +65,7 @@ Once agents write most diffs, code review needs hard structural boundaries:
    - *Anthropic example (`[B]`):* A 39-item checklist includes `"--resume loads old transcripts"`, triggered whenever session storage or message schema files change—asking whether older transcripts missing the new field still load cleanly.
    - The reviewer scans the diff and executes **only the 3–10 matching checks** (`[B]`). See [`templates/REVIEW.md.template`](../templates/REVIEW.md.template).
 3. **One Tuned Reviewer Over Stacked Reviewers (`[B]`):**
-   Adding a second, more expensive reviewer model rarely beats tuning one primary reviewer with `REVIEW.md`. Run multi-round verification where each round receives prior context and failures instead of starting from scratch (`[B]`).
+   Adding a second reviewer model or per-step reviewer nodes rarely beats tuning one primary reviewer with `REVIEW.md`. Run multi-round completion-gate review on fixed commits, passing prior context and failures instead of starting from scratch (`[B]`).
 4. **Review Commits, Not Moving Targets (`[B]`):**
    Never review a branch while edits are still flying in. Run cheap lint/typecheck/unit checks locally first (via hooks or `/goal`), then review fixed commits (`[B]`).
 5. **Severity Tagging (`[B]`):**
@@ -105,7 +110,7 @@ Use two disciplined promotion loops instead of knee-jerk prompt additions:
 
 ### Zero Tolerance for Flaky Workarounds & Rule Bloat (`[B]`)
 - **Ban skipping, `sleep()`, or retrying flaky tests.** Fix the root cause; if unknown, delete the flaky test and document why (`[B]`).
-- **Prune routinely and ablate on model upgrades.** Test suites, harness tools, and `.md` rules only grow if neglected—schedule regular cleanups **and** run ablation checks whenever a new model generation ships (`[B]`, `[G]`). Keep the eval suite as the durable asset; delete legacy prompts or tool scaffolding once a newer model passes the same evals at equal or lower token cost.
+- **Prune routinely and ablate on model upgrades.** Test suites, harness tools, and `.md` rules only grow if neglected—schedule regular cleanups **and** run eval-gated ablations whenever a new model generation ships (`[B]`, `[G]`). Keep deterministic completion gates (E2E/property checks and base-branch `REVIEW.md`) intact while deleting obsolete verification rituals (self-narration checklists), per-step reviewers, and redundant scaffolding once a newer model passes the same evals at equal or lower token cost.
 
 ---
 

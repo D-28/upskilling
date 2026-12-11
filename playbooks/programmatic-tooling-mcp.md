@@ -32,9 +32,9 @@ Earlier features like **Tool Search** solved *schema bloat* (not loading 100 MCP
 
 Launched experimentally on **Nov 17, 2026** (`Claude Code v2.1.323+`, opt-in via `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` or `~/.claude/settings.json`):
 
-- **How it runs:** Claude writes a single JavaScript script executed in a local REPL that chains `Bash`, `Read`, `Edit`, and MCP tools, fans out parallel work, and returns filtered output (`[D]`).
-- **Background work:** In `auto` / `bypassPermissions` mode, Code Mode scripts can run in the background for **up to 2 hours** while you continue interacting (`[D]`). (Press `Ctrl+O` in the CLI to inspect collapsed generated code blocks.)
-- **Sweet spots:** Multi-file bug tracing, repo-wide migrations/edits, and noisy MCP queries (`[D]`). No benefit on simple 1-file edits.
+- **How it runs:** Claude runs a local JavaScript script chaining `Bash`, `Read`, `Edit`, and MCP tools in parallel (`[D]`).
+- **Background work:** In `auto` / `bypassPermissions` mode, scripts run up to **2 hours** in the background (`Ctrl+O` inspects collapsed blocks) (`[D]`).
+- **Sweet spots:** Multi-file bug tracing, repo-wide migrations, and noisy MCP queries (`[D]`). No benefit on 1-file edits.
 
 ### Crucial Enterprise & Surface Caveats (`[D]` — Snapshot as of Nov 2026)
 If you work in regulated or IDE-based environments, know what Code Mode does **not** support yet:
@@ -56,7 +56,18 @@ Programmatic tool calling fundamentally changes how guardrails must be built:
 
 ---
 
-## 4. Production Managed Runtimes (`[E]`, `[C]`)
+## 4. Agent-Native CLI Contract (`[C]`, `[D]`)
+
+When building repo or platform CLIs beyond one-off stdlib scripts, enforce four deterministic invariants alongside [`scripts/diff_context.py`](../scripts/diff_context.py), [`scripts/test_summary.py`](../scripts/test_summary.py), and [`scripts/ste_lint.py`](../scripts/ste_lint.py):
+
+1. **Self-describing on demand (`--usage`, `--schema`):** Let agents discover flags and JSON schemas at runtime instead of stuffing static flag manuals into system prompts.
+2. **Offline `--dry-run` with secret redaction:** Validate payloads, local paths, and request shapes deterministically without touching keychains or remote endpoints.
+3. **Typed exit codes & `--no-interactive`:** Return distinct exit codes (e.g., `0` success, `1` runtime error, `2` usage/validation error, `3` auth/policy failure) and honor `--no-interactive` so agents stop blind retries and never hang on TUI prompts.
+4. **Context-minimal output:** Print file paths or async job IDs to stdout instead of multi-megabyte blobs, and support inline `--jq` or field filtering to keep outputs inside the Smart Zone (`[G]`).
+
+---
+
+## 5. Production Managed Runtimes (`[E]`, `[C]`)
 
 On a developer laptop, the harness wraps local git and shell tools. In customer-facing production systems (e.g., Anthropic's **Claude Managed Agents** pattern from Isabella He's workshop `[E]`), three architectural primitives matter:
 
@@ -66,14 +77,14 @@ On a developer laptop, the harness wraps local git and shell tools. In customer-
 
 ---
 
-## 5. Cross-Tool Translation (Apply Today Without Waiting)
+## 6. Cross-Tool Translation (Apply Today Without Waiting)
 
 You do not need an experimental flag to capture 80% of Code Mode's context savings today:
 
 | Environment | How to Apply Programmatic Tooling Now |
 |---|---|
 | **Antigravity (personal)** | Use **`run_workflow`** (Python scripts orchestrating parallel `call_tool` / `agent` calls and aggregating in Python) and **`swarm`** for isolated parallel worker contexts (`[C]`, `[D]`). |
-| **GitHub Copilot CLI (professional)** | Wrap noisy multi-step repo/API queries in small deterministic helper scripts (`scripts/*.sh` or Python, e.g., [`scripts/ste_lint.py --json`](../scripts/ste_lint.py)) that emit crisp JSON/markdown summaries, pair with custom agents (`.github/agents/*.agent.md`), and enforce boundaries via lifecycle hooks (`[C]`, `[D]`). |
+| **GitHub Copilot CLI (professional)** | Wrap noisy multi-step repo/API queries in small deterministic helper CLIs (`scripts/*.sh` or Python, e.g., [`scripts/ste_lint.py --json`](../scripts/ste_lint.py)) emitting bounded JSON/markdown, pair with `.github/agents/*.agent.md`, and enforce boundaries via hooks (`[C]`, `[D]`). |
 | **Claude Code** | Enable `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in non-HIPAA/non-Bedrock personal CLI sessions for repo-wide sweeps; keep deterministic repo helper scripts for CI and enterprise setups (`[D]`). |
 
 ---

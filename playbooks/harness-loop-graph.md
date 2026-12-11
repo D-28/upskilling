@@ -53,10 +53,10 @@ OpenAI hit slow early progress building a product with Codex and zero hand-writt
    ```
    Without `done_when`, an agent will quietly solve an easier version of the task and declare victory (`[C]`).
 2. **Map (Not a Manual):** Root instruction files (`AGENTS.md` / `CLAUDE.md`) must stay short and route to deeper docs (`docs/architecture.md`, `docs/testing.md`, `docs/security.md`). **Context is an attention budget, not storage** (`[C]`). See [`templates/AGENTS.md.template`](../templates/AGENTS.md.template).
-3. **Tools (Minimal Composable Primitives ≤ 10 Beat 40 Overlapping Ones):** Every overlapping or single-action tool adds selection noise or turn-by-turn round-trip tax. For frontier models, prefer minimal composable execution primitives (sandboxed shell or Code Mode with async log handles for long jobs, plus modality bridges like image/CDP viewers). Keep narrow typed tools where permission boundaries, untrusted inputs, or fast/smaller model tiers still need guardrails. Every tool needs one crisp schema, a predictable return shape, an explicit failure state, and a permission tier (`READ FILES`, `RUN TESTS`, `WRITE FILES`, `NETWORK`, `DEPLOY`, `DELETE DATA`).
+3. **Tools (Minimal Composable Primitives ≤ 10 Beat 40 Overlapping Ones):** Every overlapping or single-action tool adds selection noise or turn-by-turn round-trip tax. For frontier models, prefer minimal composable execution primitives (sandboxed shell or Code Mode with async log handles for long jobs, plus modality bridges like image/CDP viewers). Keep narrow typed tools where permission boundaries, untrusted inputs, or fast/smaller model tiers still need guardrails. Every tool needs one crisp schema, a predictable return shape, an explicit failure state, and a permission tier (`READ FILES`, `RUN TESTS`, `WRITE FILES`, `NETWORK`, `DEPLOY`, `DELETE DATA`). For repo and platform CLIs, follow the **Agent-Native CLI Contract** (`--usage`/`--schema`, offline `--dry-run`, typed exit codes, `--no-interactive`, path/handle-only stdout) in [`playbooks/programmatic-tooling-mcp.md`](programmatic-tooling-mcp.md).
 4. **Memory (Context Is RAM; Files & Git Are Disk):** Write current goal, failed attempts, known facts, next step, and a `"never"` list to `PROGRESS.md` and git commits so crashes, compaction, or handoffs preserve real state instead of blurry chat summaries (`[C]`).
 5. **Walls (Permissions Enforced Outside the Model):** `"Please don't touch migrations/"` is a wish; a file permission or hook blocking writes to `migrations/` is a wall. **Never let the same component invent the plan, approve the risk, and execute the side effect** (`[C]`).
-6. **Traces:** Log what context was loaded, which tools ran, diffs produced, tests executed, retries, and cost so failures become debugging inputs instead of mysteries.
+6. **Traces, Dynamic Signals & Friction Reporting:** Log what context was loaded, which tools ran, diffs produced, tests executed, retries, and cost so failures become debugging inputs. Emit real elapsed time and thinking-aware token limits in **dynamic turn or tool metadata**—never in static cached prefixes. Give unattended agents a structured **friction-reporting tool** (environment, missing-file, or credential defects) stored alongside execution traces to drive evidence-based harness audits.
 
 ### The "Write It Twice" Tactic (`[C]`)
 Prose rules work until the day an agent ignores them. Write every critical invariant **twice**:
@@ -122,7 +122,7 @@ And enforce **two exit conditions** (`[C]`, `[B]`):
 ## 4. Layer 3 — Graph (Coordination)
 
 ### When NOT to Use a Graph (`[A]`, `[C]`)
-A loop is simply a **1-node graph with a self-edge** (`[A]`, `[C]`). Reaching for a multi-node graph too early doubles debugging complexity without improving capability (`[A]`), and putting a broken loop inside a graph just creates a more expensive broken system (`[A]`, `[C]`). **If you can collapse 5 nodes into 1 verified loop and lose nothing, do it (`[C]`).**
+A loop is simply a **1-node graph with a self-edge** (`[A]`, `[C]`). Reaching for a multi-node graph too early doubles debugging complexity without improving capability (`[A]`), and putting a broken loop inside a graph just creates a more expensive broken system (`[A]`, `[C]`). Avoid **mandatory sub-agent delegation** or rigid step-by-step checklists when a single loop, optional delegation, or on-demand skills suffice. **If you can collapse 5 nodes into 1 verified loop and lose nothing, do it (`[C]`).**
 
 ### When a Graph Earns Its Keep (`[A]`, `[C]`)
 Reach for a graph only when one loop demonstrably breaks because:
@@ -174,6 +174,7 @@ Check symptoms **from top to bottom** and fix the first matching layer:
 | Human reviewer drowns in verbose paragraphs explaining a diff or system | **Loop / Review Bandwidth (`[H]`)** | Escalate up the 4-Level Understanding Ladder (`STE-80` → Mermaid Diagram → Throwaway Interactive HTML) |
 | Every step works, but the whole run takes forever | **Graph (Shape)** | Run the Early-Start Test and parallelize independent edges |
 | One late failure forces everything to rerun from scratch | **Graph (Gates)** | Freeze passed node outputs as read-only; rerun only failed node |
+| Agent silently works around broken creds, missing tools, or stale env | **Harness (Friction Signal)** | Add a structured friction-reporting tool logged alongside traces and expose live time/token signals in dynamic metadata |
 | The exact same class of mistake returns every week | **All Layers (Learning)** | Turn the lesson into a Harness wall/tool, CI check, or Graph gate—never just a prompt sentence |
 
 ### 5 Mistakes That Kill Agent Systems (`[C]`)
@@ -187,7 +188,7 @@ Check symptoms **from top to bottom** and fix the first matching layer:
 
 ## 7. Pre-Flight Checklist (`[C]`, `[H]`)
 
-- **Harness:** `done_when` defined? Root `AGENTS.md` is a short map written in `STE-80` (`python3 scripts/ste_lint.py --check`)? Tools minimal and composable with explicit walls and failure states? State saved on disk/git? Running in sandbox/worktree? Tool calls traced?
+- **Harness:** `done_when` defined? Root `AGENTS.md` is a short map written in `STE-80` (`python3 scripts/ste_lint.py --check`)? Tools minimal and composable with explicit walls and failure states? State saved on disk/git? Running in sandbox/worktree? Dynamic time/token signals cache-safe, tool calls traced, and unattended friction logged?
 - **Loop:** Failing check written before code? Feedback shows `EXPECTED` vs `SAW`? Retry cap & token budget enforced? Same-result-twice triggers human escalation? Output format matched to human comprehension bottleneck (`STE-80` / diagram / interactive HTML)?
 - **Graph:** Tried single loop first? Every edge passed Early-Start Test? Each worker has isolated context? Passed nodes frozen? Gates priced by undo cost?
 

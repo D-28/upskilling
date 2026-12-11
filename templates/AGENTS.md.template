@@ -27,6 +27,7 @@
 <command>
 
 # Fast inner-loop checks (run before committing or opening a PR) [B]
+# Keep helper CLIs non-interactive with --dry-run, typed exit codes, and bounded stdout
 <lint-command>
 <typecheck-command>
 <unit-test-command>
@@ -58,7 +59,7 @@ Every non-negotiable invariant lives in **both** prose (`GUIDE`) and an un-bypas
 1. **Run the real change:** Use the repo's `/verify` skill (or E2E smoke test) before claiming done `[B]`.
 2. **3-strike rule:** If a check fails after **3 repair rounds**, or repeats the exact same error twice, stop editing. Escalate to a human with `FAILED / EXPECTED / SAW / DEAD ENDS` `[B]`, `[C]`.
 3. **Memory hygiene:** If two disk notes conflict, flag the conflict explicitly instead of picking one silently. Tag any unverified fact or assumption as `UNCONFIRMED`.
-4. **Maintenance cadence:** Review and prune outdated rules from this file monthly `[B]`. When a new model generation ships, ablate legacy rules and tools against your evals. Run a separate read-only audit pass to surface stale memory files (`PROGRESS.md`, `GLOSSARY.md`, ADRs).
+4. **Maintenance cadence:** Review and prune outdated rules from this file monthly `[B]`. On model upgrades, ablate boosters, reasoning scaffolds, verification rituals, rigid step lists, and legacy tools against evals. Keep deterministic completion checks intact. Run a separate read-only audit pass to surface stale memory files (`PROGRESS.md`, `GLOSSARY.md`, ADRs).
 
 ## 7. Instruction & Output Clarity (`STE-80` + Modality Ladder) `[H]`
 Apply these rules to prompts, `AGENTS.md`, `SKILL.md`, checklists, and PR summaries—never to long-form essays:

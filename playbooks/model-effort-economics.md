@@ -11,7 +11,7 @@
 | **Model Tier** | Frozen weights: reasoning ceiling, world knowledge, long-horizon coherence | Changes per-token price & baseline speed |
 | **Effort Level** (`low` → `medium` → `high` → `xhigh` → `max`) | Dynamic compute allocated to internal thinking, tool calls, and self-checks on a single turn | Scales thinking tokens & wall-clock time without switching weights |
 
-**Rule of thumb (`[F]`):** Adjusting **effort** is usually a better *first* lever than swapping models.
+**Rule of thumb (`[F]`):** Adjusting **effort** is usually a better *first* lever than swapping models. Treat prompt boosters (*"think carefully"*, ALL-CAPS urgency) as uncalibrated effort signals replaced by session-start effort settings, and retire scripted reasoning scaffolds (`<brainstorm>` tags, dedicated `think` tools) on native-thinking models.
 
 ---
 
@@ -67,8 +67,8 @@ Never lock a multi-step engineering workflow onto a single expensive model (`[F]
    - Phase 1 (Heavy tier + High effort): Run `grill-to-spec` → write `GLOSSARY.md`, ADRs, and tracer-bullet tickets to disk (`[G]`).
    - **Reset session** (stay in the Smart Zone `[G]`, fresh cache prefix).
    - Phase 2 (Balanced tier + Medium effort): Execute each ticket cleanly with `/verify` (`[B]`, `[G]`).
-3. **Keep noisy outputs out of the cached prefix:** Large raw tool outputs poison both attention (`[G]`) and cache reuse—filter them externally (`[D]`).
-4. **Measure Harness Cost Alongside Accuracy (`Model × Effort × Harness`):** Capable frontier models silently work around clumsy multi-tool harnesses by burning extra turns and tokens, hiding up to ~2x cost and cache-hit gaps behind identical pass rates. Instrument **tokens/task, USD/task, turns/task, and prompt-cache hit rate** whenever comparing harnesses or shipping a new model tier.
+3. **Keep noisy outputs and live clocks out of the cached prefix:** Large raw tool outputs poison attention (`[G]`) and cache reuse—filter them externally (`[D]`). Emit live elapsed time and thinking-aware token limits in **dynamic turn or tool metadata**, never in the static cached system prefix.
+4. **Measure Harness Cost Alongside Accuracy (`Model × Effort × Harness`):** Capable frontier models silently work around clumsy multi-tool harnesses by burning extra turns and tokens, hiding up to ~2x cost and cache-hit gaps behind identical pass rates. Size token backstops for always-on thinking, instrument **tokens/task, USD/task, turns/task, and prompt-cache hit rate**, and validate every harness cut with before-and-after score and cost evals.
 
 ---
 
