@@ -17,7 +17,7 @@ Everything in this repository connects into one end-to-end engineering pipeline:
 2. EXECUTION ARCHITECTURE [A, C, D, E, H]                           ▼
    ┌───────────────────────────────────────────────────────────────────────────┐
    │ HARNESS (Environment) [C, H]                                              │
-   │   Contract (done_when) + STE-80 Map (AGENTS.md) + <=10 Narrow Tools       │
+   │   Contract (done_when) + STE-80 Map (AGENTS.md) + Minimal Tools (<=10)    │
    │   Disk Memory (PROGRESS.md/git) + External Walls + Traces + ste_lint.py   │
    │   ┌─────────────────────────────────────────────────────────────────────┐ │
    │   │ VERIFIED LOOP (Evidence) [B, C]                                     │ │
@@ -95,7 +95,7 @@ The AI tooling landscape moves quickly. To keep this repo useful six months from
    - `playbooks/`, `skills/`, `templates/`, and `hooks/` hold **tool-agnostic engineering patterns** (verification hierarchies, context hygiene, failure-layer diagnostics, risk gating).
    - Any specific model names, pricing, or experimental CLI flags belong in `radar/` (or inside explicitly dated *"Snapshot as of YYYY-MM-DD"* blocks) with a revisit date.
 2. **Prune aggressively (`[B]`).**
-   - Rules, checklists, and Markdown docs only grow if left unchecked. Review `radar/` quarterly and either promote proven patterns into `playbooks/` / `templates/` or archive/delete stale notes.
+   - Rules, checklists, and Markdown docs only grow if left unchecked. Review `radar/` quarterly—and ablate legacy scaffolding after major model releases—to promote proven patterns or delete stale notes.
 3. **Public-repo hygiene.**
    - Never commit company-specific internals, host-local paths, API keys, or private URLs. Keep everything generic, reusable, and ready to pull onto any personal or work machine.
 

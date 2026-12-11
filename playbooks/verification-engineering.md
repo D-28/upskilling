@@ -105,7 +105,7 @@ Use two disciplined promotion loops instead of knee-jerk prompt additions:
 
 ### Zero Tolerance for Flaky Workarounds & Rule Bloat (`[B]`)
 - **Ban skipping, `sleep()`, or retrying flaky tests.** Fix the root cause; if unknown, delete the flaky test and document why (`[B]`).
-- **Prune routinely.** Test suites, verification harnesses, and `.md` rules only grow if neglected—schedule regular cleanups so everything left in context earns its tokens (`[B]`, `[G]`).
+- **Prune routinely and ablate on model upgrades.** Test suites, harness tools, and `.md` rules only grow if neglected—schedule regular cleanups **and** run ablation checks whenever a new model generation ships (`[B]`, `[G]`). Keep the eval suite as the durable asset; delete legacy prompts or tool scaffolding once a newer model passes the same evals at equal or lower token cost.
 
 ---
 

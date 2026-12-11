@@ -53,7 +53,7 @@ OpenAI hit slow early progress building a product with Codex and zero hand-writt
    ```
    Without `done_when`, an agent will quietly solve an easier version of the task and declare victory (`[C]`).
 2. **Map (Not a Manual):** Root instruction files (`AGENTS.md` / `CLAUDE.md`) must stay short and route to deeper docs (`docs/architecture.md`, `docs/testing.md`, `docs/security.md`). **Context is an attention budget, not storage** (`[C]`). See [`templates/AGENTS.md.template`](../templates/AGENTS.md.template).
-3. **Tools (≤ 10 Narrow Tools Beat 40 Overlapping Ones):** Every overlapping tool creates another way for the model to choose wrong. Each tool needs one crisp schema, a predictable return shape, an explicit failure state, and a permission tier (`READ FILES`, `RUN TESTS`, `WRITE FILES`, `NETWORK`, `DEPLOY`, `DELETE DATA`).
+3. **Tools (Minimal Composable Primitives ≤ 10 Beat 40 Overlapping Ones):** Every overlapping or single-action tool adds selection noise or turn-by-turn round-trip tax. For frontier models, prefer minimal composable execution primitives (sandboxed shell or Code Mode with async log handles for long jobs, plus modality bridges like image/CDP viewers). Keep narrow typed tools where permission boundaries, untrusted inputs, or fast/smaller model tiers still need guardrails. Every tool needs one crisp schema, a predictable return shape, an explicit failure state, and a permission tier (`READ FILES`, `RUN TESTS`, `WRITE FILES`, `NETWORK`, `DEPLOY`, `DELETE DATA`).
 4. **Memory (Context Is RAM; Files & Git Are Disk):** Write current goal, failed attempts, known facts, next step, and a `"never"` list to `PROGRESS.md` and git commits so crashes, compaction, or handoffs preserve real state instead of blurry chat summaries (`[C]`).
 5. **Walls (Permissions Enforced Outside the Model):** `"Please don't touch migrations/"` is a wish; a file permission or hook blocking writes to `migrations/` is a wall. **Never let the same component invent the plan, approve the risk, and execute the side effect** (`[C]`).
 6. **Traces:** Log what context was loaded, which tools ran, diffs produced, tests executed, retries, and cost so failures become debugging inputs instead of mysteries.
@@ -180,14 +180,14 @@ Check symptoms **from top to bottom** and fix the first matching layer:
 1. **Building the graph too early** (draw 12 boxes before watching 1 loop succeed once).
 2. **Same model/context writes and grades** (shared blind spots).
 3. **"Keep trying" as a loop without exits** (an open tab on your token budget).
-4. **Treating the harness as a junk drawer** (40 noisy tools instead of 10 crisp ones).
+4. **Treating the harness as a junk drawer** (40 noisy tools or rigid single-op wrappers instead of minimal composable primitives).
 5. **Blaming the model** instead of fixing stale state, missing visibility, or missing exits.
 
 ---
 
 ## 7. Pre-Flight Checklist (`[C]`, `[H]`)
 
-- **Harness:** `done_when` defined? Root `AGENTS.md` is a short map written in `STE-80` (`python3 scripts/ste_lint.py --check`)? Tools narrow with explicit failure states? State saved on disk/git? Running in sandbox/worktree? Tool calls traced?
+- **Harness:** `done_when` defined? Root `AGENTS.md` is a short map written in `STE-80` (`python3 scripts/ste_lint.py --check`)? Tools minimal and composable with explicit walls and failure states? State saved on disk/git? Running in sandbox/worktree? Tool calls traced?
 - **Loop:** Failing check written before code? Feedback shows `EXPECTED` vs `SAW`? Retry cap & token budget enforced? Same-result-twice triggers human escalation? Output format matched to human comprehension bottleneck (`STE-80` / diagram / interactive HTML)?
 - **Graph:** Tried single loop first? Every edge passed Early-Start Test? Each worker has isolated context? Passed nodes frozen? Gates priced by undo cost?
 
