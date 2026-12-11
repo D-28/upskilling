@@ -8,7 +8,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-10T04:00:22.332452+00:00",
+      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -20,19 +20,31 @@
       "items_fetched": 2,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-10T04:00:22.332452+00:00",
+      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
     "claude-code-releases": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 0,
+      "enforce_items_fetched": 1,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 18,
+      "items_fetched": 19,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-10T04:00:22.332452+00:00",
+      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
+      "stage1_survivors": 0,
+      "stage2_staged": 0
+    },
+    "claude-dev-blog": {
+      "consecutive_fetch_errors": 0,
+      "enforce_items_fetched": 1,
+      "human_closed_rejected": 0,
+      "human_merged": 0,
+      "items_fetched": 1,
+      "last_error": "",
+      "last_merged_at": "",
+      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -40,23 +52,23 @@
       "consecutive_fetch_errors": 0,
       "enforce_items_fetched": 0,
       "human_closed_rejected": 0,
-      "human_merged": 0,
+      "human_merged": 3,
       "items_fetched": 0,
       "last_error": "",
-      "last_merged_at": "",
+      "last_merged_at": "2026-12-11T04:59:24Z",
       "last_success_at": "",
       "stage1_survivors": 0,
       "stage2_staged": 2
     },
     "github-copilot-changelog": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 0,
+      "enforce_items_fetched": 2,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 11,
+      "items_fetched": 13,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-10T04:00:22.332452+00:00",
+      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -68,7 +80,7 @@
       "items_fetched": 4,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-10T04:00:22.332452+00:00",
+      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -80,7 +92,7 @@
       "items_fetched": 19,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-10T04:00:22.332452+00:00",
+      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
       "stage1_survivors": 3,
       "stage2_staged": 0
     },
@@ -92,7 +104,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-10T04:00:22.332452+00:00",
+      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -104,19 +116,19 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-10T04:00:22.332452+00:00",
+      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
     "openai-codex-releases": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 0,
+      "enforce_items_fetched": 1,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 24,
+      "items_fetched": 25,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-10T04:00:22.332452+00:00",
+      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -128,7 +140,7 @@
       "items_fetched": 19,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-10T04:00:22.332452+00:00",
+      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -140,12 +152,15 @@
       "items_fetched": 29,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-10T04:00:22.332452+00:00",
+      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     }
   },
-  "reconciled_prs": [],
+  "reconciled_prs": [
+    26,
+    23
+  ],
   "schema_version": 1,
   "unsubscribed_domain_hits": {
     "claude.dev": {
@@ -168,10 +183,26 @@
         "a9d282499094"
       ],
       "discovered_feed_url": "",
-      "merged_dates": [],
-      "merged_item_ids": [],
+      "merged_dates": [
+        "2026-12-11T04:59:24Z"
+      ],
+      "merged_item_ids": [
+        "a9d282499094"
+      ],
+      "source_class": "one_off_artifact"
+    },
+    "github.com/google-gemini/gemini-api-cli": {
+      "approved_dates": [],
+      "approved_item_ids": [],
+      "discovered_feed_url": "",
+      "merged_dates": [
+        "2026-12-11T04:59:24Z"
+      ],
+      "merged_item_ids": [
+        "9ea07726f1a3"
+      ],
       "source_class": "one_off_artifact"
     }
   },
-  "updated_at": "2026-12-11T04:24:15.016080+00:00"
+  "updated_at": "2026-12-11T04:59:24Z"
 }

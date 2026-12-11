@@ -224,6 +224,22 @@
       "title_hash": "11dacd1658fe",
       "verdict": "MODEL_RELEASE_FLUFF"
     },
+    "490fc3710df8": {
+      "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0",
+      "content_hash": "7beec61fd464",
+      "feed_id": "openai-codex-releases",
+      "first_seen_at": "2026-12-11T06:29:18.898719+00:00",
+      "title_hash": "090c14220d38",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
+    "4a4294b9a23a": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot",
+      "content_hash": "99128a217476",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-11T06:29:18.898719+00:00",
+      "title_hash": "cff9eff52542",
+      "verdict": "ALREADY_COVERED"
+    },
     "4c4af2f7b88d": {
       "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
       "content_hash": "5b85806cd7ed",
@@ -375,6 +391,14 @@
       "first_seen_at": "2026-11-25T22:16:45.346467+00:00",
       "title_hash": "c019d837de73",
       "verdict": "NO_WORKFLOW_DELTA"
+    },
+    "6a0d7f925498": {
+      "canonical_url": "https://claude.dev/blog/our-prs-doubled-every-45-days",
+      "content_hash": "1fe240cf866a",
+      "feed_id": "claude-dev-blog",
+      "first_seen_at": "2026-12-11T06:29:18.898719+00:00",
+      "title_hash": "8e844162f6f5",
+      "verdict": "ALREADY_COVERED"
     },
     "6a8fb3d375a1": {
       "canonical_url": "https://simonwillison.net/2026/Dec/7/transcribe-2",
@@ -607,6 +631,14 @@
       "first_seen_at": "2026-11-21T05:01:36.109769+00:00",
       "title_hash": "1ee26324e5d4",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "9383ff8e5d10": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+      "content_hash": "79da4c2865b3",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-11T06:29:18.898719+00:00",
+      "title_hash": "b3cf25bc58b0",
+      "verdict": "MODEL_RELEASE_FLUFF"
     },
     "93d76462df70": {
       "canonical_url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf",
@@ -952,6 +984,14 @@
       "title_hash": "9f42ab7deca8",
       "verdict": "MARKETING_REBRAND"
     },
+    "edc89b5d887d": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-10-issue-artifacts-ga",
+      "content_hash": "49c1a0d1d73e",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-11T06:29:18.898719+00:00",
+      "title_hash": "fc1795a51f40",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "ef941f27734b": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
       "content_hash": "e5c07a98957e",
@@ -1026,5 +1066,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-11T04:24:15.016080+00:00"
+  "updated_at": "2026-12-11T06:29:18.898719+00:00"
 }

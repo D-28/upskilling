@@ -1,6 +1,6 @@
 # Radar Feed Health & Pruning Report
 
-- **Generated:** `2026-12-11T04:25:49.160943+00:00`
+- **Generated:** `2026-12-11T06:29:43.591066+00:00`
 - **Evaluation Window:** Last `90` days
 
 ## Per-Feed Telemetry
@@ -8,10 +8,11 @@
 | Feed ID | Fetched | Stage 1 Survivors | Stage 2 Staged | Human Merged | Rejected | Consecutive Errors |
 |---|---:|---:|---:|---:|---:|---:|
 | `anthropic-engineering` | 2 | 0 | 0 | 0 | 0 | 0 |
-| `claude-code-releases` | 18 | 0 | 0 | 0 | 0 | 0 |
-| `github-copilot-changelog` | 11 | 0 | 0 | 0 | 0 | 0 |
+| `claude-dev-blog` | 1 | 0 | 0 | 0 | 0 | 0 |
+| `claude-code-releases` | 19 | 0 | 0 | 0 | 0 | 0 |
+| `github-copilot-changelog` | 13 | 0 | 0 | 0 | 0 | 0 |
 | `openai-news` | 19 | 0 | 0 | 0 | 0 | 0 |
-| `openai-codex-releases` | 24 | 0 | 0 | 0 | 0 | 0 |
+| `openai-codex-releases` | 25 | 0 | 0 | 0 | 0 | 0 |
 | `google-deepmind-blog` | 4 | 0 | 0 | 0 | 0 | 0 |
 | `karpathy-bearblog` | 0 | 0 | 0 | 0 | 0 | 0 |
 | `karpathy-blog` | 0 | 0 | 0 | 0 | 0 | 0 |
