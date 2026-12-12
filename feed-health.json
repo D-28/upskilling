@@ -8,7 +8,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
+      "last_success_at": "2026-12-12T06:26:45.485091+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -20,19 +20,19 @@
       "items_fetched": 2,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
+      "last_success_at": "2026-12-12T06:26:45.485091+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
     "claude-code-releases": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 1,
+      "enforce_items_fetched": 2,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 19,
+      "items_fetched": 20,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
+      "last_success_at": "2026-12-12T06:26:45.485091+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -44,7 +44,7 @@
       "items_fetched": 1,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
+      "last_success_at": "2026-12-12T06:26:45.485091+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -62,13 +62,13 @@
     },
     "github-copilot-changelog": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 2,
+      "enforce_items_fetched": 3,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 13,
+      "items_fetched": 14,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
+      "last_success_at": "2026-12-12T06:26:45.485091+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -80,7 +80,7 @@
       "items_fetched": 4,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
+      "last_success_at": "2026-12-12T06:26:45.485091+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -92,7 +92,7 @@
       "items_fetched": 19,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
+      "last_success_at": "2026-12-12T06:26:45.485091+00:00",
       "stage1_survivors": 3,
       "stage2_staged": 0
     },
@@ -104,7 +104,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
+      "last_success_at": "2026-12-12T06:26:45.485091+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -116,19 +116,19 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
+      "last_success_at": "2026-12-12T06:26:45.485091+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
     "openai-codex-releases": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 1,
+      "enforce_items_fetched": 2,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 25,
+      "items_fetched": 26,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
+      "last_success_at": "2026-12-12T06:26:45.485091+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -140,19 +140,19 @@
       "items_fetched": 19,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
+      "last_success_at": "2026-12-12T06:26:45.485091+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
     "simon-willison": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 0,
+      "enforce_items_fetched": 2,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 29,
+      "items_fetched": 31,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-11T06:29:18.898719+00:00",
+      "last_success_at": "2026-12-12T06:26:45.485091+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     }
@@ -204,5 +204,5 @@
       "source_class": "one_off_artifact"
     }
   },
-  "updated_at": "2026-12-11T04:59:24Z"
+  "updated_at": "2026-12-12T06:26:45.485091+00:00"
 }

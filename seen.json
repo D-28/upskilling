@@ -56,6 +56,14 @@
       "title_hash": "a910b96ac293",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "0904755cc165": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga",
+      "content_hash": "6dc0d9b92d5a",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-12T06:26:45.485091+00:00",
+      "title_hash": "a65d63cc85ea",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "09824f11674c": {
       "canonical_url": "https://simonwillison.net/2026/Dec/5/datasette-llm",
       "content_hash": "cee7c3198d7a",
@@ -152,6 +160,14 @@
       "title_hash": "4acd84660978",
       "verdict": "ALREADY_COVERED"
     },
+    "2e7047677756": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+      "content_hash": "0ac6c6ebd0a0",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-12T06:26:45.485091+00:00",
+      "title_hash": "09cf21e14b5e",
+      "verdict": "ALREADY_COVERED"
+    },
     "2f60e884dd61": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.171.0-alpha.13",
       "content_hash": "",
@@ -183,6 +199,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "3b46fb884626",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "3767ebdca3f4": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette",
+      "content_hash": "78cddc46c7a1",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-12T06:26:45.485091+00:00",
+      "title_hash": "103bcf3b3c0f",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "3d5981388f51": {
       "canonical_url": "https://simonwillison.net/2026/Nov/24/datasette-agent",
@@ -808,6 +832,14 @@
       "title_hash": "eca9f50c9c33",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "b60e189355bb": {
+      "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+      "content_hash": "93404bf61b0f",
+      "feed_id": "openai-codex-releases",
+      "first_seen_at": "2026-12-12T06:26:45.485091+00:00",
+      "title_hash": "2a51bf2e9b4b",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "b65bdd42b1e8": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.4",
       "content_hash": "",
@@ -919,6 +951,14 @@
       "first_seen_at": "2026-12-02T11:41:09.990121+00:00",
       "title_hash": "2395d913f107",
       "verdict": "ALREADY_COVERED"
+    },
+    "da23a289cd11": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/11/datasette-graphql",
+      "content_hash": "097f030d2047",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-12T06:26:45.485091+00:00",
+      "title_hash": "bf9669439813",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "db3c60c33339": {
       "canonical_url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
@@ -1066,5 +1106,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-11T06:29:18.898719+00:00"
+  "updated_at": "2026-12-12T06:26:45.485091+00:00"
 }
