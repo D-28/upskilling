@@ -304,6 +304,14 @@
       "title_hash": "80fec32d2dca",
       "verdict": "MODEL_RELEASE_FLUFF"
     },
+    "50222d37d081": {
+      "canonical_url": "https://no-slop-ui.dev/",
+      "content_hash": "626a5c5ec07f",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-13T05:08:27.550137+00:00",
+      "title_hash": "746dc9936ace",
+      "verdict": "MARKETING_REBRAND"
+    },
     "56d181441129": {
       "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
       "content_hash": "a70f5e1e4a80",
@@ -1106,5 +1114,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-12T06:26:45.485091+00:00"
+  "updated_at": "2026-12-13T05:08:27.550137+00:00"
 }
