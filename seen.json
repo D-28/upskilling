@@ -200,6 +200,14 @@
       "title_hash": "3b46fb884626",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "36f69b9bba56": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast",
+      "content_hash": "67f8331f0700",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-14T04:17:29.879201+00:00",
+      "title_hash": "cd9309015f4c",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "3767ebdca3f4": {
       "canonical_url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette",
       "content_hash": "78cddc46c7a1",
@@ -1114,5 +1122,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-13T05:08:27.550137+00:00"
+  "updated_at": "2026-12-14T04:17:29.879201+00:00"
 }
