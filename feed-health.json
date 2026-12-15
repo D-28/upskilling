@@ -8,7 +8,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-14T04:17:29.879201+00:00",
+      "last_success_at": "2026-12-15T10:41:18.885282+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -20,19 +20,19 @@
       "items_fetched": 2,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-14T04:17:29.879201+00:00",
+      "last_success_at": "2026-12-15T10:41:18.885282+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
     "claude-code-releases": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 2,
+      "enforce_items_fetched": 3,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 20,
+      "items_fetched": 21,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-14T04:17:29.879201+00:00",
+      "last_success_at": "2026-12-15T10:41:18.885282+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -44,7 +44,7 @@
       "items_fetched": 1,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-14T04:17:29.879201+00:00",
+      "last_success_at": "2026-12-15T10:41:18.885282+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -68,7 +68,7 @@
       "items_fetched": 14,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-14T04:17:29.879201+00:00",
+      "last_success_at": "2026-12-15T10:41:18.885282+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -80,20 +80,20 @@
       "items_fetched": 4,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-14T04:17:29.879201+00:00",
+      "last_success_at": "2026-12-15T10:41:18.885282+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
     "hn-agentic": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 1,
+      "enforce_items_fetched": 5,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 20,
+      "items_fetched": 24,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-14T04:17:29.879201+00:00",
-      "stage1_survivors": 3,
+      "last_success_at": "2026-12-15T10:41:18.885282+00:00",
+      "stage1_survivors": 4,
       "stage2_staged": 0
     },
     "karpathy-bearblog": {
@@ -104,7 +104,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-14T04:17:29.879201+00:00",
+      "last_success_at": "2026-12-15T10:41:18.885282+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -116,7 +116,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-14T04:17:29.879201+00:00",
+      "last_success_at": "2026-12-15T10:41:18.885282+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -128,31 +128,31 @@
       "items_fetched": 26,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-14T04:17:29.879201+00:00",
+      "last_success_at": "2026-12-15T10:41:18.885282+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
     "openai-news": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 0,
+      "enforce_items_fetched": 3,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 19,
+      "items_fetched": 22,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-14T04:17:29.879201+00:00",
+      "last_success_at": "2026-12-15T10:41:18.885282+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
     "simon-willison": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 3,
+      "enforce_items_fetched": 4,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 32,
+      "items_fetched": 33,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-14T04:17:29.879201+00:00",
+      "last_success_at": "2026-12-15T10:41:18.885282+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     }
@@ -204,5 +204,5 @@
       "source_class": "one_off_artifact"
     }
   },
-  "updated_at": "2026-12-14T04:17:29.879201+00:00"
+  "updated_at": "2026-12-15T10:41:18.885282+00:00"
 }

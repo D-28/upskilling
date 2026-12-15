@@ -136,6 +136,14 @@
       "title_hash": "5b7f730974cf",
       "verdict": "MARKETING_REBRAND"
     },
+    "23c056fae314": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/14/sarah-drasner",
+      "content_hash": "6b641f26e05e",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-15T10:41:18.885282+00:00",
+      "title_hash": "fe2132e48d3b",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "24c259f4c9d0": {
       "canonical_url": "https://simonwillison.net/2026/Dec/6/datasette-apps",
       "content_hash": "933d56da2f4c",
@@ -183,6 +191,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "6e6d082c6832",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "300e45c3aa4c": {
+      "canonical_url": "https://gemini.google/overview/agent",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-15T10:41:18.885282+00:00",
+      "title_hash": "fccf23f08c21",
+      "verdict": "MODEL_RELEASE_FLUFF"
     },
     "35bb80cc6612": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0-alpha.4",
@@ -318,6 +334,14 @@
       "feed_id": "hn-agentic",
       "first_seen_at": "2026-12-13T05:08:27.550137+00:00",
       "title_hash": "746dc9936ace",
+      "verdict": "MARKETING_REBRAND"
+    },
+    "5410625b4f9d": {
+      "canonical_url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+      "content_hash": "643abee4379a",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-15T10:41:18.885282+00:00",
+      "title_hash": "e38f2444300d",
       "verdict": "MARKETING_REBRAND"
     },
     "56d181441129": {
@@ -463,6 +487,22 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "ee00f9f61f08",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "6c2e4ad3655e": {
+      "canonical_url": "https://github.com/gradiated/grad",
+      "content_hash": "4e0ca9650e1a",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-15T10:41:18.885282+00:00",
+      "title_hash": "6cdc1a93d29d",
+      "verdict": "DROP:0"
+    },
+    "6d81cb44fc41": {
+      "canonical_url": "https://news.med.miami.edu/agent-orange-exposure-higher-risk-myelodysplastic-syndromes-vietnam-veterans",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-15T10:41:18.885282+00:00",
+      "title_hash": "5d05f9a65750",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "6e720a665ec5": {
       "canonical_url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
@@ -623,6 +663,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "ce4cf61da83f",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "8d0fc907d526": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+      "content_hash": "7593bf27375f",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-15T10:41:18.885282+00:00",
+      "title_hash": "5c7b3312b073",
+      "verdict": "ALREADY_COVERED"
     },
     "8e2ce054ff04": {
       "canonical_url": "https://github.blog/changelog/2026-11-18-connect-supabase-box-calendly-and-more-to-copilot",
@@ -904,6 +952,14 @@
       "title_hash": "3f876900f5e6",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "be7dd943d581": {
+      "canonical_url": "https://openai.com/business/customer-stories/mixi-codex",
+      "content_hash": "baa918d90556",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-15T10:41:18.885282+00:00",
+      "title_hash": "871685fd1875",
+      "verdict": "MARKETING_REBRAND"
+    },
     "c19aa18de1b8": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.7",
       "content_hash": "",
@@ -936,6 +992,14 @@
       "title_hash": "546a88efca3f",
       "verdict": "MODEL_RELEASE_FLUFF"
     },
+    "cf43bdf13289": {
+      "canonical_url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+      "content_hash": "719890f6efe7",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-15T10:41:18.885282+00:00",
+      "title_hash": "15180ad038c4",
+      "verdict": "MARKETING_REBRAND"
+    },
     "d07834eb3d56": {
       "canonical_url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
       "content_hash": "ed14ef787bc0",
@@ -950,6 +1014,14 @@
       "feed_id": "claude-code-releases",
       "first_seen_at": "2026-11-25T22:16:45.346467+00:00",
       "title_hash": "b6594102d52e",
+      "verdict": "ALREADY_COVERED"
+    },
+    "d40b1de74d36": {
+      "canonical_url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-15T10:41:18.885282+00:00",
+      "title_hash": "9ed7fdd0fe02",
       "verdict": "ALREADY_COVERED"
     },
     "d5586bff1aad": {
@@ -1122,5 +1194,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-14T04:17:29.879201+00:00"
+  "updated_at": "2026-12-15T10:41:18.885282+00:00"
 }
