@@ -104,6 +104,14 @@
       "title_hash": "5d0a883f4fc2",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "15dd2ae9f3a2": {
+      "canonical_url": "https://nu-mcp.nubank.com.br/?lang=en",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-16T06:24:54.474452+00:00",
+      "title_hash": "6fea96cb61f1",
+      "verdict": "ALREADY_COVERED"
+    },
     "1a10f1676d46": {
       "canonical_url": "https://openai.com/index/perplexity-and-intelligence",
       "content_hash": "51d90b50f099",
@@ -120,6 +128,14 @@
       "title_hash": "3e564cc27918",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "1cf0eb372d8c": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox",
+      "content_hash": "5fdd3c09c17e",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-16T06:24:54.474452+00:00",
+      "title_hash": "72af3a341150",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "1e02ab9c34ce": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.171.0",
       "content_hash": "591a73d51332",
@@ -135,6 +151,14 @@
       "first_seen_at": "2026-12-08T02:51:57.018204+00:00",
       "title_hash": "5b7f730974cf",
       "verdict": "MARKETING_REBRAND"
+    },
+    "20de76c0ddd2": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026",
+      "content_hash": "d74fdf8c019c",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-16T06:24:54.474452+00:00",
+      "title_hash": "3f862d1abf67",
+      "verdict": "MODEL_RELEASE_FLUFF"
     },
     "23c056fae314": {
       "canonical_url": "https://simonwillison.net/2026/Dec/14/sarah-drasner",
@@ -167,6 +191,22 @@
       "first_seen_at": "2026-12-08T02:51:57.018204+00:00",
       "title_hash": "4acd84660978",
       "verdict": "ALREADY_COVERED"
+    },
+    "297804c941d4": {
+      "canonical_url": "https://openai.com/index/enterprise-ai-in-2027",
+      "content_hash": "2d7cdad409f1",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-16T06:24:54.474452+00:00",
+      "title_hash": "7ff9e54cd812",
+      "verdict": "MARKETING_REBRAND"
+    },
+    "2aa1022d397e": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale",
+      "content_hash": "1dd842a82089",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-16T06:24:54.474452+00:00",
+      "title_hash": "4eb6278a2af5",
+      "verdict": "DROP:0"
     },
     "2e7047677756": {
       "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
@@ -232,6 +272,14 @@
       "title_hash": "103bcf3b3c0f",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "3930e8dede76": {
+      "canonical_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-16T06:24:54.474452+00:00",
+      "title_hash": "e020998e7801",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "3d5981388f51": {
       "canonical_url": "https://simonwillison.net/2026/Nov/24/datasette-agent",
       "content_hash": "a530377d80c0",
@@ -263,6 +311,14 @@
       "first_seen_at": "2026-12-05T21:13:04.326412+00:00",
       "title_hash": "3137a56d81f6",
       "verdict": "MODEL_RELEASE_FLUFF"
+    },
+    "41881323f9c1": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+      "content_hash": "aa2a34875117",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-16T06:24:54.474452+00:00",
+      "title_hash": "b5c44ff65ec6",
+      "verdict": "ALREADY_COVERED"
     },
     "470a905d1d5d": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0-alpha.2.1",
@@ -311,6 +367,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "08e496757396",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "4e8d7ac29fe6": {
+      "canonical_url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "content_hash": "c15cfd378753",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-16T06:24:54.474452+00:00",
+      "title_hash": "3863a95a0373",
+      "verdict": "DROP:0"
     },
     "4fb8ef7a2b51": {
       "canonical_url": "https://simonwillison.net/2026/Nov/27/datasette-mcp",
@@ -368,6 +432,14 @@
       "title_hash": "701f237dd5ae",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "5b7bf61dc2b7": {
+      "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+      "content_hash": "dca6baa8b08f",
+      "feed_id": "openai-codex-releases",
+      "first_seen_at": "2026-12-16T06:24:54.474452+00:00",
+      "title_hash": "d42e0f96325f",
+      "verdict": "ALREADY_COVERED"
+    },
     "5c6d12478082": {
       "canonical_url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis",
       "content_hash": "",
@@ -407,6 +479,14 @@
       "first_seen_at": "2026-11-24T17:19:24.307049+00:00",
       "title_hash": "af17b59cc66b",
       "verdict": "MODEL_RELEASE_FLUFF"
+    },
+    "603302508d06": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/16/datasette",
+      "content_hash": "1e7545bb9bb0",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-16T06:24:54.474452+00:00",
+      "title_hash": "8aaa30176adf",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "616293296550": {
       "canonical_url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity",
@@ -615,6 +695,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "a600aade8617",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "846835537df5": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent",
+      "content_hash": "f83dbd0715a2",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-16T06:24:54.474452+00:00",
+      "title_hash": "9d1a2424a25d",
+      "verdict": "DROP:0"
     },
     "88329a5d803f": {
       "canonical_url": "https://simonwillison.net/2026/Dec/4/talk-python",
@@ -848,6 +936,14 @@
       "title_hash": "1111b8ff58ac",
       "verdict": "MARKETING_REBRAND"
     },
+    "a7a8d60a7c5c": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites",
+      "content_hash": "54f6b0819a87",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-16T06:24:54.474452+00:00",
+      "title_hash": "a2eda5fe1420",
+      "verdict": "ALREADY_COVERED"
+    },
     "a8c812cefc0f": {
       "canonical_url": "https://www.masteringemacs.org/article/announcing-dreamcoder",
       "content_hash": "",
@@ -951,6 +1047,14 @@
       "first_seen_at": "2026-12-06T21:09:48.140498+00:00",
       "title_hash": "3f876900f5e6",
       "verdict": "NO_WORKFLOW_DELTA"
+    },
+    "bd9aeca48a60": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat",
+      "content_hash": "b8c669f031fc",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-16T06:24:54.474452+00:00",
+      "title_hash": "33ad6e18c46b",
+      "verdict": "ALREADY_COVERED"
     },
     "be7dd943d581": {
       "canonical_url": "https://openai.com/business/customer-stories/mixi-codex",
@@ -1194,5 +1298,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-15T10:41:18.885282+00:00"
+  "updated_at": "2026-12-16T06:24:54.474452+00:00"
 }

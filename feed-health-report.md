@@ -1,6 +1,6 @@
 # Radar Feed Health & Pruning Report
 
-- **Generated:** `2026-12-15T10:42:26.203898+00:00`
+- **Generated:** `2026-12-16T06:26:22.007338+00:00`
 - **Evaluation Window:** Last `90` days
 
 ## Per-Feed Telemetry
@@ -9,16 +9,16 @@
 |---|---:|---:|---:|---:|---:|---:|
 | `anthropic-engineering` | 2 | 0 | 0 | 0 | 0 | 0 |
 | `claude-dev-blog` | 1 | 0 | 0 | 0 | 0 | 0 |
-| `claude-code-releases` | 21 | 0 | 0 | 0 | 0 | 0 |
-| `github-copilot-changelog` | 14 | 0 | 0 | 0 | 0 | 0 |
-| `openai-news` | 22 | 0 | 0 | 0 | 0 | 0 |
-| `openai-codex-releases` | 26 | 0 | 0 | 0 | 0 | 0 |
+| `claude-code-releases` | 22 | 0 | 0 | 0 | 0 | 0 |
+| `github-copilot-changelog` | 17 | 1 | 0 | 0 | 0 | 0 |
+| `openai-news` | 24 | 1 | 0 | 0 | 0 | 0 |
+| `openai-codex-releases` | 27 | 0 | 0 | 0 | 0 | 0 |
 | `google-deepmind-blog` | 4 | 0 | 0 | 0 | 0 | 0 |
 | `karpathy-bearblog` | 0 | 0 | 0 | 0 | 0 | 0 |
 | `karpathy-blog` | 0 | 0 | 0 | 0 | 0 | 0 |
-| `simon-willison` | 33 | 0 | 0 | 0 | 0 | 0 |
+| `simon-willison` | 37 | 1 | 0 | 0 | 0 | 0 |
 | `addy-osmani-elevate` | 0 | 0 | 0 | 0 | 0 | 0 |
-| `hn-agentic` | 24 | 4 | 0 | 0 | 0 | 0 |
+| `hn-agentic` | 26 | 4 | 0 | 0 | 0 | 0 |
 
 ## Prune Candidates (Review Manually)
 - None flagged.
