@@ -744,6 +744,14 @@
       "title_hash": "a0f19ed07f3e",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "8a87dc44398f": {
+      "canonical_url": "https://claude.dev/blog/rethinking-claude-code-best-practices",
+      "content_hash": "bbc89d744915",
+      "feed_id": "claude-dev-blog",
+      "first_seen_at": "2026-12-16T21:36:08.829903+00:00",
+      "title_hash": "a2831a2c3781",
+      "verdict": "ALREADY_COVERED"
+    },
     "8c4432adfe17": {
       "canonical_url": "https://simonwillison.net/2026/Nov/18/llm-gemini",
       "content_hash": "51cc9dd54f5c",
@@ -783,6 +791,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "b494b79eeff0",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "90b9418b3acc": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview",
+      "content_hash": "a355b640360b",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-16T21:36:08.829903+00:00",
+      "title_hash": "a4c923dcaa27",
+      "verdict": "ALREADY_COVERED"
     },
     "9281e402e80e": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.171.0-alpha.13.2",
@@ -928,6 +944,14 @@
       "title_hash": "6c597fc51213",
       "verdict": "MARKETING_REBRAND"
     },
+    "a1e774bd9fee": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+      "content_hash": "2b483d0e2165",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-16T21:36:08.829903+00:00",
+      "title_hash": "7aa4ad310fcf",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "a3c9028eefd6": {
       "canonical_url": "https://openai.com/business/customer-stories/clay-plugins-openai",
       "content_hash": "9c9583520ad1",
@@ -1032,6 +1056,14 @@
       "title_hash": "6a9f772f8385",
       "verdict": "MARKETING_REBRAND"
     },
+    "b9e09e746230": {
+      "canonical_url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "content_hash": "fa04bee19252",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-16T21:36:08.829903+00:00",
+      "title_hash": "0903a9b30302",
+      "verdict": "MARKETING_REBRAND"
+    },
     "ba565683dff6": {
       "canonical_url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga",
       "content_hash": "c58b004b73d3",
@@ -1094,6 +1126,14 @@
       "feed_id": "github-copilot-changelog",
       "first_seen_at": "2026-12-01T03:41:55.614137+00:00",
       "title_hash": "546a88efca3f",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
+    "ca8f61438090": {
+      "canonical_url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-16T21:36:08.829903+00:00",
+      "title_hash": "497d6c27fe32",
       "verdict": "MODEL_RELEASE_FLUFF"
     },
     "cf43bdf13289": {
@@ -1298,5 +1338,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-16T06:24:54.474452+00:00"
+  "updated_at": "2026-12-16T21:36:08.829903+00:00"
 }
