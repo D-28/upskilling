@@ -112,6 +112,14 @@
       "title_hash": "6fea96cb61f1",
       "verdict": "ALREADY_COVERED"
     },
+    "1986f8ffe774": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/16/datasette-enrichments",
+      "content_hash": "21b2d5ebe32a",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-17T18:16:32.964468+00:00",
+      "title_hash": "3c550d4c6587",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "1a10f1676d46": {
       "canonical_url": "https://openai.com/index/perplexity-and-intelligence",
       "content_hash": "51d90b50f099",
@@ -175,6 +183,14 @@
       "first_seen_at": "2026-12-08T02:51:57.018204+00:00",
       "title_hash": "178a66762f91",
       "verdict": "NO_WORKFLOW_DELTA"
+    },
+    "274b5567c95a": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles",
+      "content_hash": "4bbec2e1aa5d",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-17T18:16:32.964468+00:00",
+      "title_hash": "09d4e4501baa",
+      "verdict": "ALREADY_COVERED"
     },
     "2776fbf561bb": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0-alpha.2",
@@ -559,6 +575,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "bff2ee6ca113",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "6b545578c4c9": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga",
+      "content_hash": "8be2b116dd2c",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-17T18:16:32.964468+00:00",
+      "title_hash": "045aadc85b64",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "6beb5088ff95": {
       "canonical_url": "https://github.blog/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more",
@@ -984,6 +1008,14 @@
       "title_hash": "4d7f90ac6413",
       "verdict": "ALREADY_COVERED"
     },
+    "a9e79e8ade0e": {
+      "canonical_url": "https://openai.com/business/customer-stories/perfectted",
+      "content_hash": "f63fd8d9a8b5",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-17T18:16:32.964468+00:00",
+      "title_hash": "bf7d916f9698",
+      "verdict": "MARKETING_REBRAND"
+    },
     "ace31f3b0bb1": {
       "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.321",
       "content_hash": "ac75bdb1cb47",
@@ -1346,5 +1378,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-17T03:45:59.518769+00:00"
+  "updated_at": "2026-12-17T18:16:32.964468+00:00"
 }

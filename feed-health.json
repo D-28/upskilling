@@ -8,7 +8,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-16T21:36:08.829903+00:00",
+      "last_success_at": "2026-12-17T18:16:32.964468+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -20,7 +20,7 @@
       "items_fetched": 2,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-16T21:36:08.829903+00:00",
+      "last_success_at": "2026-12-17T18:16:32.964468+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -32,7 +32,7 @@
       "items_fetched": 23,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-16T21:36:08.829903+00:00",
+      "last_success_at": "2026-12-17T18:16:32.964468+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -44,7 +44,7 @@
       "items_fetched": 2,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-16T21:36:08.829903+00:00",
+      "last_success_at": "2026-12-17T18:16:32.964468+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -62,13 +62,13 @@
     },
     "github-copilot-changelog": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 7,
+      "enforce_items_fetched": 9,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 18,
+      "items_fetched": 20,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-16T21:36:08.829903+00:00",
+      "last_success_at": "2026-12-17T18:16:32.964468+00:00",
       "stage1_survivors": 1,
       "stage2_staged": 0
     },
@@ -80,7 +80,7 @@
       "items_fetched": 4,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-16T21:36:08.829903+00:00",
+      "last_success_at": "2026-12-17T18:16:32.964468+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -92,7 +92,7 @@
       "items_fetched": 27,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-16T21:36:08.829903+00:00",
+      "last_success_at": "2026-12-17T18:16:32.964468+00:00",
       "stage1_survivors": 4,
       "stage2_staged": 0
     },
@@ -104,7 +104,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-16T21:36:08.829903+00:00",
+      "last_success_at": "2026-12-17T18:16:32.964468+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -116,7 +116,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-16T21:36:08.829903+00:00",
+      "last_success_at": "2026-12-17T18:16:32.964468+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -128,31 +128,31 @@
       "items_fetched": 27,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-16T21:36:08.829903+00:00",
+      "last_success_at": "2026-12-17T18:16:32.964468+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
     "openai-news": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 6,
+      "enforce_items_fetched": 7,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 25,
+      "items_fetched": 26,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-16T21:36:08.829903+00:00",
+      "last_success_at": "2026-12-17T18:16:32.964468+00:00",
       "stage1_survivors": 1,
       "stage2_staged": 0
     },
     "simon-willison": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 8,
+      "enforce_items_fetched": 9,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 37,
+      "items_fetched": 38,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-16T21:36:08.829903+00:00",
+      "last_success_at": "2026-12-17T18:16:32.964468+00:00",
       "stage1_survivors": 1,
       "stage2_staged": 0
     }
@@ -204,5 +204,5 @@
       "source_class": "one_off_artifact"
     }
   },
-  "updated_at": "2026-12-17T03:45:59.518769+00:00"
+  "updated_at": "2026-12-17T18:16:32.964468+00:00"
 }
