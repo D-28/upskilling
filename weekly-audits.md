@@ -170,3 +170,15 @@ Append-only log of Stage 3 (`gemini-4-neon`, `HIGH`) systemic coherence decision
 - **Staff SWE / FDE Takeaway:** Staff engineers delete legacy prompt crutches during model upgrades using before-and-after score and cost evals. Forward-deployed engineers expose live time and thinking-aware token limits to production agents and log unattended harness friction automatically. Subtracting obsolete scaffolding cuts token bills while keeping hard deterministic verification walls intact.
 
 ---
+
+<!-- radar-audit: 2026-W51 run_at: 2026-12-17T03:45:59.518769+00:00 -->
+## 2026-W51 — `REJECT_ALL` (2026-12-17)
+
+- **Run Timestamp:** `2026-12-17T03:45:59.518769+00:00` · **Mode:** `enforce` · **Route:** `fast-lane`
+- **Executive Summary:** Stage 3 rejects the single candidate and opens no synthesis. The candidate is a vendor README listing Gemini API skills and package-manager install commands. Baseline playbooks already cover on-demand skills and inline CLI filtering. Adding vendor SDK catalogs bloats repository context without sharpening any architectural invariant.
+
+| Item ID | Title | Verdict | Systemic Poisons | Related IDs | Affected Files | Rationale |
+|---|---|---|---|---|---|---|
+| `ba2f65fec616` | GitHub - google-gemini/gemini-skills: Skills for the Gemini API, SDK and model/agent interactions · GitHub | `REJECT_ENTROPY` | `attention_budget_poison` | `-` | `playbooks/harness-loop-graph.md, playbooks/programmatic-tooling-mcp.md` | This GitHub README catalogs vendor-specific Gemini API skills and multi-tool install commands. It offers no reusable harness invariant, failure analysis, or verifiable eval methodology. Existing playbooks already cover on-demand skill loading and Agent-Native CLI filtering. Ingesting this vendor catalog triggers attention budget poison by adding low-leverage prose bloat. |
+
+---

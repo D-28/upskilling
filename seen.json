@@ -1064,6 +1064,14 @@
       "title_hash": "0903a9b30302",
       "verdict": "MARKETING_REBRAND"
     },
+    "ba2f65fec616": {
+      "canonical_url": "https://github.com/google-gemini/gemini-skills",
+      "content_hash": "9c13c9a043be",
+      "feed_id": "fast-lane",
+      "first_seen_at": "2026-12-17T03:45:59.518769+00:00",
+      "title_hash": "35f0e8b5a4bb",
+      "verdict": "STAGE3:REJECT_ENTROPY"
+    },
     "ba565683dff6": {
       "canonical_url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga",
       "content_hash": "c58b004b73d3",
@@ -1338,5 +1346,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-16T21:36:08.829903+00:00"
+  "updated_at": "2026-12-17T03:45:59.518769+00:00"
 }
