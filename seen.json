@@ -528,6 +528,14 @@
       "title_hash": "06f047de24fd",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "66f996b9100e": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server",
+      "content_hash": "d5132f35e5cc",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-18T18:00:25.402818+00:00",
+      "title_hash": "e3b170c5d7d6",
+      "verdict": "DROP:0"
+    },
     "67952d9a918d": {
       "canonical_url": "https://openai.com/index/inside-the-codex-sandbox",
       "content_hash": "6614a682b302",
@@ -623,6 +631,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "552632cbb556",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "71b662a53054": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics",
+      "content_hash": "2ef40c330856",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-18T18:00:25.402818+00:00",
+      "title_hash": "d1717b661b1a",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "755c036c2660": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0-alpha.1",
@@ -776,6 +792,14 @@
       "title_hash": "a2831a2c3781",
       "verdict": "ALREADY_COVERED"
     },
+    "8b3ab1cf5945": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex",
+      "content_hash": "aad79442a3cf",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-18T18:00:25.402818+00:00",
+      "title_hash": "cf24278b5374",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "8c4432adfe17": {
       "canonical_url": "https://simonwillison.net/2026/Nov/18/llm-gemini",
       "content_hash": "51cc9dd54f5c",
@@ -799,6 +823,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "e0dbd9b98d5e",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "8e7b1ebc00f5": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+      "content_hash": "232d4a49dce5",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-18T18:00:25.402818+00:00",
+      "title_hash": "90db10997e29",
+      "verdict": "STAGE:7"
     },
     "8f6af8c44a4a": {
       "canonical_url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
@@ -1360,6 +1392,14 @@
       "title_hash": "bc8921fd31d6",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "fdbc30678780": {
+      "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+      "content_hash": "7db3357b0165",
+      "feed_id": "openai-codex-releases",
+      "first_seen_at": "2026-12-18T18:00:25.402818+00:00",
+      "title_hash": "3b41af225a75",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "fdc4cffb6fa7": {
       "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.330",
       "content_hash": "cc0517a12afe",
@@ -1367,6 +1407,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "f24fa1f705f0",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "fddf7091f40a": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2",
+      "content_hash": "01f0a93405bb",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-18T18:00:25.402818+00:00",
+      "title_hash": "4bc0a2d06f82",
+      "verdict": "NO_WORKFLOW_DELTA"
     },
     "ff08a8aeb056": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.171.0-alpha.13.1",
@@ -1378,5 +1426,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-17T18:16:32.964468+00:00"
+  "updated_at": "2026-12-18T18:00:25.402818+00:00"
 }
