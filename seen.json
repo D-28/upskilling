@@ -360,6 +360,14 @@
       "title_hash": "cff9eff52542",
       "verdict": "ALREADY_COVERED"
     },
+    "4c4897cedac8": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+      "content_hash": "84033d494089",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-19T17:29:56.804866+00:00",
+      "title_hash": "863459997345",
+      "verdict": "ALREADY_COVERED"
+    },
     "4c4af2f7b88d": {
       "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
       "content_hash": "5b85806cd7ed",
@@ -455,6 +463,14 @@
       "first_seen_at": "2026-12-16T06:24:54.474452+00:00",
       "title_hash": "d42e0f96325f",
       "verdict": "ALREADY_COVERED"
+    },
+    "5bd559d36208": {
+      "canonical_url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "content_hash": "1b0cc03b551d",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-19T17:29:56.804866+00:00",
+      "title_hash": "327aed75cae0",
+      "verdict": "MARKETING_REBRAND"
     },
     "5c6d12478082": {
       "canonical_url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis",
@@ -750,6 +766,14 @@
       "feed_id": "simon-willison",
       "first_seen_at": "2026-12-05T21:13:04.326412+00:00",
       "title_hash": "b7d6ba2380ac",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
+    "88f5bfc0a828": {
+      "canonical_url": "https://openai.com/index/human-oversight-of-ai-research",
+      "content_hash": "8601bf12bdac",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-19T17:29:56.804866+00:00",
+      "title_hash": "0143a67f0cc9",
       "verdict": "NO_WORKFLOW_DELTA"
     },
     "895b540db6a8": {
@@ -1288,6 +1312,14 @@
       "title_hash": "ee580788f0ad",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "dfe78eb2c592": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026",
+      "content_hash": "6d243c7d6e52",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-19T17:29:56.804866+00:00",
+      "title_hash": "62e4b001fad2",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "e2c2e0af508d": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.2",
       "content_hash": "",
@@ -1426,5 +1458,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-18T18:02:00.847386+00:00"
+  "updated_at": "2026-12-19T17:29:56.804866+00:00"
 }
