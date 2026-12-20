@@ -182,3 +182,16 @@ Append-only log of Stage 3 (`gemini-4-neon`, `HIGH`) systemic coherence decision
 | `ba2f65fec616` | GitHub - google-gemini/gemini-skills: Skills for the Gemini API, SDK and model/agent interactions · GitHub | `REJECT_ENTROPY` | `attention_budget_poison` | `-` | `playbooks/harness-loop-graph.md, playbooks/programmatic-tooling-mcp.md` | This GitHub README catalogs vendor-specific Gemini API skills and multi-tool install commands. It offers no reusable harness invariant, failure analysis, or verifiable eval methodology. Existing playbooks already cover on-demand skill loading and Agent-Native CLI filtering. Ingesting this vendor catalog triggers attention budget poison by adding low-leverage prose bloat. |
 
 ---
+
+<!-- radar-audit: 2026-W51 run_at: 2026-12-20T17:39:12.982685+00:00 -->
+## 2026-W51 — `REJECT_ALL` (2026-12-20)
+
+- **Run Timestamp:** `2026-12-20T17:39:12.982685+00:00` · **Mode:** `enforce` · **Route:** `weekly-coherence-gate`
+- **Executive Summary:** The gate rejects both candidates and opens zero syntheses this week. Candidate 8e7b1ebc00f5 adds vendor-specific Claude Code config flags for MCP walls already covered in baseline playbooks. Candidate 54c0130a1171 promotes a Google Spanner code-graph tool using accuracy-free vendor benchmarks. Both proposals add low-leverage prose without replacing or sharpening an existing repository invariant.
+
+| Item ID | Title | Verdict | Systemic Poisons | Related IDs | Affected Files | Rationale |
+|---|---|---|---|---|---|---|
+| `8e7b1ebc00f5` | v2.1.352 | `REJECT_ENTROPY` | `attention_budget_poison` | `-` | `playbooks/programmatic-tooling-mcp.md` | Baseline playbooks already require least-privilege MCP scopes and external harness walls. This release adds Claude Code settings syntax for parameter rules and pluginRedirects. Documenting transient point-release flags bloats cross-tool guidance without sharpening a durable invariant. |
+| `54c0130a1171` | Google releases an open-source tool that reduces coding agent token usage | `REJECT_ENTROPY` | `attention_budget_poison` | `-` | `playbooks/programmatic-tooling-mcp.md, playbooks/harness-loop-graph.md, playbooks/model-effort-economics.md` | This post pitches Google Cloud Spanner for centralized SCIP code-graph indexing over MCP. Internal token benchmarks omit task pass-rate scores and skip comparisons against programmatic local scripts. Baseline playbooks already handle output bloat through local filtering, bounded CLIs, and fast search subagents. Adding this vendor infrastructure pattern bloats context without sharpening a verified invariant. |
+
+---

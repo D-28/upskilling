@@ -432,6 +432,22 @@
       "title_hash": "e38f2444300d",
       "verdict": "MARKETING_REBRAND"
     },
+    "54c0130a1171": {
+      "canonical_url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-20T17:39:12.982685+00:00",
+      "title_hash": "9d9d13749915",
+      "verdict": "STAGE:7"
+    },
+    "5602dab25467": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/19/datasette-io",
+      "content_hash": "48fd0fe4e98b",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-20T17:39:12.982685+00:00",
+      "title_hash": "7a6a1d8802aa",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "56d181441129": {
       "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
       "content_hash": "a70f5e1e4a80",
@@ -1458,5 +1474,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-19T17:29:56.804866+00:00"
+  "updated_at": "2026-12-20T17:39:12.982685+00:00"
 }

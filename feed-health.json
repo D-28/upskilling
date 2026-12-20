@@ -8,7 +8,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-19T17:29:56.804866+00:00",
+      "last_success_at": "2026-12-20T17:39:12.982685+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -20,7 +20,7 @@
       "items_fetched": 2,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-19T17:29:56.804866+00:00",
+      "last_success_at": "2026-12-20T17:39:12.982685+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -32,7 +32,7 @@
       "items_fetched": 25,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-19T17:29:56.804866+00:00",
+      "last_success_at": "2026-12-20T17:39:12.982685+00:00",
       "stage1_survivors": 1,
       "stage2_staged": 0
     },
@@ -44,7 +44,7 @@
       "items_fetched": 2,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-19T17:29:56.804866+00:00",
+      "last_success_at": "2026-12-20T17:39:12.982685+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -68,7 +68,7 @@
       "items_fetched": 23,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-19T17:29:56.804866+00:00",
+      "last_success_at": "2026-12-20T17:39:12.982685+00:00",
       "stage1_survivors": 2,
       "stage2_staged": 0
     },
@@ -80,20 +80,20 @@
       "items_fetched": 4,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-19T17:29:56.804866+00:00",
+      "last_success_at": "2026-12-20T17:39:12.982685+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
     "hn-agentic": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 8,
+      "enforce_items_fetched": 9,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 27,
+      "items_fetched": 28,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-19T17:29:56.804866+00:00",
-      "stage1_survivors": 4,
+      "last_success_at": "2026-12-20T17:39:12.982685+00:00",
+      "stage1_survivors": 5,
       "stage2_staged": 0
     },
     "karpathy-bearblog": {
@@ -104,7 +104,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-19T17:29:56.804866+00:00",
+      "last_success_at": "2026-12-20T17:39:12.982685+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -116,7 +116,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-19T17:29:56.804866+00:00",
+      "last_success_at": "2026-12-20T17:39:12.982685+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -128,7 +128,7 @@
       "items_fetched": 28,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-19T17:29:56.804866+00:00",
+      "last_success_at": "2026-12-20T17:39:12.982685+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -140,19 +140,19 @@
       "items_fetched": 28,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-19T17:29:56.804866+00:00",
+      "last_success_at": "2026-12-20T17:39:12.982685+00:00",
       "stage1_survivors": 1,
       "stage2_staged": 0
     },
     "simon-willison": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 11,
+      "enforce_items_fetched": 12,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 40,
+      "items_fetched": 41,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-19T17:29:56.804866+00:00",
+      "last_success_at": "2026-12-20T17:39:12.982685+00:00",
       "stage1_survivors": 1,
       "stage2_staged": 0
     }
@@ -204,5 +204,5 @@
       "source_class": "one_off_artifact"
     }
   },
-  "updated_at": "2026-12-19T17:29:56.804866+00:00"
+  "updated_at": "2026-12-20T17:39:12.982685+00:00"
 }
