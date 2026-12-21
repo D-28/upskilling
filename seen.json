@@ -112,6 +112,14 @@
       "title_hash": "6fea96cb61f1",
       "verdict": "ALREADY_COVERED"
     },
+    "1609549fe24c": {
+      "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+      "content_hash": "16170edab4a3",
+      "feed_id": "claude-code-releases",
+      "first_seen_at": "2026-12-21T21:34:51.454066+00:00",
+      "title_hash": "266257ed0995",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "1986f8ffe774": {
       "canonical_url": "https://simonwillison.net/2026/Dec/16/datasette-enrichments",
       "content_hash": "21b2d5ebe32a",
@@ -494,6 +502,14 @@
       "feed_id": "hn-agentic",
       "first_seen_at": "2026-11-21T19:59:50.944014+00:00",
       "title_hash": "8f955b1d1b05",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
+    "5cebb422ae60": {
+      "canonical_url": "https://news.ycombinator.com/item?id=50993690",
+      "content_hash": "a7d60883640f",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-21T21:34:51.454066+00:00",
+      "title_hash": "7b118c6581c9",
       "verdict": "NO_WORKFLOW_DELTA"
     },
     "5cfa55849fae": {
@@ -1040,6 +1056,14 @@
       "title_hash": "6c597fc51213",
       "verdict": "MARKETING_REBRAND"
     },
+    "9eb53f07b39b": {
+      "canonical_url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6",
+      "content_hash": "",
+      "feed_id": "claude-dev-blog",
+      "first_seen_at": "2026-12-21T21:34:51.454066+00:00",
+      "title_hash": "4a851aae7bdc",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "a1e774bd9fee": {
       "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
       "content_hash": "2b483d0e2165",
@@ -1103,6 +1127,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "aa5b6283df16",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "af35c1304047": {
+      "canonical_url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-21T21:34:51.454066+00:00",
+      "title_hash": "b730a3e8e203",
+      "verdict": "HIGH_SIGNAL:9"
     },
     "b208e8b7c729": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0-alpha.1",
@@ -1208,6 +1240,14 @@
       "title_hash": "871685fd1875",
       "verdict": "MARKETING_REBRAND"
     },
+    "bedd7bfb6bca": {
+      "canonical_url": "https://words.filippo.io/yubikey-agent-pqc",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-21T21:34:51.454066+00:00",
+      "title_hash": "597f47be8388",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "c19aa18de1b8": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.7",
       "content_hash": "",
@@ -1247,6 +1287,14 @@
       "first_seen_at": "2026-12-16T21:36:08.829903+00:00",
       "title_hash": "497d6c27fe32",
       "verdict": "MODEL_RELEASE_FLUFF"
+    },
+    "cb335a570ca5": {
+      "canonical_url": "https://openai.com/business/learn/firmware-vulnerability-research-with-codex",
+      "content_hash": "37f889a837b2",
+      "feed_id": "openai-news",
+      "first_seen_at": "2026-12-21T21:34:51.454066+00:00",
+      "title_hash": "bf2033e9c9c8",
+      "verdict": "MARKETING_REBRAND"
     },
     "cf43bdf13289": {
       "canonical_url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
@@ -1424,6 +1472,14 @@
       "title_hash": "50f21844c0fc",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "f682d34f781e": {
+      "canonical_url": "https://antigravity.google/blog/antigravity-mobile",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-21T21:34:51.454066+00:00",
+      "title_hash": "5f0c3205d12d",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "f85627619834": {
       "canonical_url": "https://simonwillison.net/2026/Dec/9/running-local-llms",
       "content_hash": "c4eb2e239702",
@@ -1474,5 +1530,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-20T17:39:12.982685+00:00"
+  "updated_at": "2026-12-21T21:34:51.454066+00:00"
 }
