@@ -8,7 +8,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-21T21:34:51.454066+00:00",
+      "last_success_at": "2026-12-22T19:51:08.565613+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -20,7 +20,7 @@
       "items_fetched": 2,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-21T21:34:51.454066+00:00",
+      "last_success_at": "2026-12-22T19:51:08.565613+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -32,7 +32,7 @@
       "items_fetched": 26,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-21T21:34:51.454066+00:00",
+      "last_success_at": "2026-12-22T19:51:08.565613+00:00",
       "stage1_survivors": 1,
       "stage2_staged": 0
     },
@@ -44,7 +44,7 @@
       "items_fetched": 3,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-21T21:34:51.454066+00:00",
+      "last_success_at": "2026-12-22T19:51:08.565613+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -68,32 +68,32 @@
       "items_fetched": 23,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-21T21:34:51.454066+00:00",
+      "last_success_at": "2026-12-22T19:51:08.565613+00:00",
       "stage1_survivors": 2,
       "stage2_staged": 0
     },
     "google-deepmind-blog": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 0,
+      "enforce_items_fetched": 1,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 4,
+      "items_fetched": 5,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-21T21:34:51.454066+00:00",
+      "last_success_at": "2026-12-22T19:51:08.565613+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
     "hn-agentic": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 13,
+      "enforce_items_fetched": 15,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 32,
+      "items_fetched": 34,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-21T21:34:51.454066+00:00",
-      "stage1_survivors": 6,
+      "last_success_at": "2026-12-22T19:51:08.565613+00:00",
+      "stage1_survivors": 7,
       "stage2_staged": 0
     },
     "karpathy-bearblog": {
@@ -104,7 +104,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-21T21:34:51.454066+00:00",
+      "last_success_at": "2026-12-22T19:51:08.565613+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -116,7 +116,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-21T21:34:51.454066+00:00",
+      "last_success_at": "2026-12-22T19:51:08.565613+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -128,7 +128,7 @@
       "items_fetched": 28,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-21T21:34:51.454066+00:00",
+      "last_success_at": "2026-12-22T19:51:08.565613+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -140,7 +140,7 @@
       "items_fetched": 29,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-21T21:34:51.454066+00:00",
+      "last_success_at": "2026-12-22T19:51:08.565613+00:00",
       "stage1_survivors": 1,
       "stage2_staged": 0
     },
@@ -152,7 +152,7 @@
       "items_fetched": 41,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-21T21:34:51.454066+00:00",
+      "last_success_at": "2026-12-22T19:51:08.565613+00:00",
       "stage1_survivors": 1,
       "stage2_staged": 0
     }
@@ -204,5 +204,5 @@
       "source_class": "one_off_artifact"
     }
   },
-  "updated_at": "2026-12-21T21:34:51.454066+00:00"
+  "updated_at": "2026-12-22T19:51:08.565613+00:00"
 }

@@ -328,6 +328,14 @@
       "title_hash": "f227d0722f15",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "405742c61e44": {
+      "canonical_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+      "content_hash": "",
+      "feed_id": "google-deepmind-blog",
+      "first_seen_at": "2026-12-22T19:51:08.565613+00:00",
+      "title_hash": "b68d3d982e7c",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "415333925118": {
       "canonical_url": "https://mistral.ai/products/vibe",
       "content_hash": "",
@@ -711,6 +719,14 @@
       "first_seen_at": "2026-12-08T02:51:57.018204+00:00",
       "title_hash": "6dba32116d76",
       "verdict": "MODEL_RELEASE_FLUFF"
+    },
+    "7b8f6bed1537": {
+      "canonical_url": "https://news.ycombinator.com/item?id=51002896",
+      "content_hash": "e4effae0dd4b",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-22T19:51:08.565613+00:00",
+      "title_hash": "72a237f6cf63",
+      "verdict": "MARKETING_REBRAND"
     },
     "7e2258c27f96": {
       "canonical_url": "https://drawsolve.com/blog/building-with-ai",
@@ -1488,6 +1504,14 @@
       "title_hash": "3866fb00139a",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "f89f85bb9b2d": {
+      "canonical_url": "https://github.com/day50-dev/unrefuse",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-22T19:51:08.565613+00:00",
+      "title_hash": "59235e53a4ed",
+      "verdict": "STAGE:6"
+    },
     "faf08ecbdbee": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0-alpha.3",
       "content_hash": "",
@@ -1530,5 +1554,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-21T21:34:51.454066+00:00"
+  "updated_at": "2026-12-22T19:51:08.565613+00:00"
 }
