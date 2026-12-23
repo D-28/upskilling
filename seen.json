@@ -440,6 +440,14 @@
       "title_hash": "746dc9936ace",
       "verdict": "MARKETING_REBRAND"
     },
+    "521b7c3410a3": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation",
+      "content_hash": "0a28cebd7f17",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-23T19:30:11.008278+00:00",
+      "title_hash": "75cc962334f6",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "5410625b4f9d": {
       "canonical_url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
       "content_hash": "643abee4379a",
@@ -623,6 +631,14 @@
       "first_seen_at": "2026-12-11T06:29:18.898719+00:00",
       "title_hash": "8e844162f6f5",
       "verdict": "ALREADY_COVERED"
+    },
+    "6a22612906dc": {
+      "canonical_url": "https://news.ycombinator.com/item?id=51021542",
+      "content_hash": "64bac6d2a7ea",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-23T19:30:11.008278+00:00",
+      "title_hash": "7e0f28a2b96e",
+      "verdict": "MARKETING_REBRAND"
     },
     "6a8fb3d375a1": {
       "canonical_url": "https://simonwillison.net/2026/Dec/7/transcribe-2",
@@ -871,6 +887,14 @@
       "first_seen_at": "2026-12-18T18:00:25.402818+00:00",
       "title_hash": "cf24278b5374",
       "verdict": "NO_WORKFLOW_DELTA"
+    },
+    "8b68d78a2e11": {
+      "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+      "content_hash": "239804dfd155",
+      "feed_id": "openai-codex-releases",
+      "first_seen_at": "2026-12-23T19:30:11.008278+00:00",
+      "title_hash": "ea6b822df50c",
+      "verdict": "ALREADY_COVERED"
     },
     "8c4432adfe17": {
       "canonical_url": "https://simonwillison.net/2026/Nov/18/llm-gemini",
@@ -1424,6 +1448,14 @@
       "title_hash": "c78249daf6b2",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "e60c249c3f8a": {
+      "canonical_url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-23T19:30:11.008278+00:00",
+      "title_hash": "4694093fc3ba",
+      "verdict": "HIGH_SIGNAL:9"
+    },
     "e9d4642a1f7c": {
       "canonical_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations",
       "content_hash": "d698482d128d",
@@ -1544,6 +1576,14 @@
       "title_hash": "4bc0a2d06f82",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "fde318c80e4b": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/23/boris-cherny",
+      "content_hash": "094c1252cb81",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-23T19:30:11.008278+00:00",
+      "title_hash": "86f0146c604f",
+      "verdict": "MARKETING_REBRAND"
+    },
     "ff08a8aeb056": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.171.0-alpha.13.1",
       "content_hash": "",
@@ -1554,5 +1594,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-22T19:51:08.565613+00:00"
+  "updated_at": "2026-12-23T19:30:11.008278+00:00"
 }

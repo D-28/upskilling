@@ -1,6 +1,6 @@
 # Radar Feed Health & Pruning Report
 
-- **Generated:** `2026-12-22T19:52:06.898072+00:00`
+- **Generated:** `2026-12-23T19:31:13.575734+00:00`
 - **Evaluation Window:** Last `90` days
 
 ## Per-Feed Telemetry
@@ -12,13 +12,13 @@
 | `claude-code-releases` | 26 | 1 | 0 | 0 | 0 | 0 |
 | `github-copilot-changelog` | 23 | 2 | 0 | 0 | 0 | 0 |
 | `openai-news` | 29 | 1 | 0 | 0 | 0 | 0 |
-| `openai-codex-releases` | 28 | 0 | 0 | 0 | 0 | 0 |
+| `openai-codex-releases` | 29 | 0 | 0 | 0 | 0 | 0 |
 | `google-deepmind-blog` | 5 | 0 | 0 | 0 | 0 | 0 |
 | `karpathy-bearblog` | 0 | 0 | 0 | 0 | 0 | 0 |
 | `karpathy-blog` | 0 | 0 | 0 | 0 | 0 | 0 |
-| `simon-willison` | 41 | 1 | 0 | 0 | 0 | 0 |
+| `simon-willison` | 43 | 1 | 0 | 0 | 0 | 0 |
 | `addy-osmani-elevate` | 0 | 0 | 0 | 0 | 0 | 0 |
-| `hn-agentic` | 34 | 7 | 0 | 0 | 0 | 0 |
+| `hn-agentic` | 36 | 8 | 0 | 0 | 0 | 0 |
 
 ## Prune Candidates (Review Manually)
 - None flagged.
