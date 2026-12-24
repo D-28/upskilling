@@ -576,6 +576,14 @@
       "title_hash": "59edebcebb63",
       "verdict": "MARKETING_REBRAND"
     },
+    "61805c940f9a": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/23/datasette-edit",
+      "content_hash": "9b4fade60a14",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-24T19:27:31.741729+00:00",
+      "title_hash": "2f6058c3ab35",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "630bf4340110": {
       "canonical_url": "https://simonwillison.net/2026/Dec/9/datasette-llama-server",
       "content_hash": "8e23f04a565a",
@@ -1152,6 +1160,14 @@
       "title_hash": "bf7d916f9698",
       "verdict": "MARKETING_REBRAND"
     },
+    "aafd1d8444a2": {
+      "canonical_url": "https://news.ycombinator.com/item?id=51039208",
+      "content_hash": "2f1c7cc2128a",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-24T19:27:31.741729+00:00",
+      "title_hash": "0d5d8e35f91d",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "ace31f3b0bb1": {
       "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.321",
       "content_hash": "ac75bdb1cb47",
@@ -1183,6 +1199,14 @@
       "first_seen_at": "2026-11-21T04:33:41.263719+00:00",
       "title_hash": "a44d3e58e3ee",
       "verdict": "BOOTSTRAP_SEEDED"
+    },
+    "b2733e77f47d": {
+      "canonical_url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-24T19:27:31.741729+00:00",
+      "title_hash": "383ba5ba9cd1",
+      "verdict": "MODEL_RELEASE_FLUFF"
     },
     "b3750d974286": {
       "canonical_url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot",
@@ -1552,6 +1576,14 @@
       "title_hash": "bc8921fd31d6",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "fd1d71762ddf": {
+      "canonical_url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-24T19:27:31.741729+00:00",
+      "title_hash": "0edce38be87e",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "fdbc30678780": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
       "content_hash": "7db3357b0165",
@@ -1594,5 +1626,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-23T19:30:11.008278+00:00"
+  "updated_at": "2026-12-24T19:27:31.741729+00:00"
 }
