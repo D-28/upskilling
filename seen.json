@@ -1040,6 +1040,14 @@
       "title_hash": "38e130ceedc6",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "99c1cc26f3ee": {
+      "canonical_url": "https://github.com/openai/codex/issues/70477",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-25T19:14:46.765196+00:00",
+      "title_hash": "5c7185fb3641",
+      "verdict": "MODEL_RELEASE_FLUFF"
+    },
     "99f1203c621d": {
       "canonical_url": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
       "content_hash": "67c212533092",
@@ -1166,6 +1174,14 @@
       "feed_id": "hn-agentic",
       "first_seen_at": "2026-12-24T19:27:31.741729+00:00",
       "title_hash": "0d5d8e35f91d",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
+    "ab31e03bd1d2": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins",
+      "content_hash": "3ce55e8306c3",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-25T19:14:46.765196+00:00",
+      "title_hash": "ff1f03c539d2",
       "verdict": "NO_WORKFLOW_DELTA"
     },
     "ace31f3b0bb1": {
@@ -1440,6 +1456,14 @@
       "title_hash": "ee580788f0ad",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "dd9edaaf9449": {
+      "canonical_url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains",
+      "content_hash": "3d2da6c58551",
+      "feed_id": "github-copilot-changelog",
+      "first_seen_at": "2026-12-25T19:14:46.765196+00:00",
+      "title_hash": "7866b950c26c",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "dfe78eb2c592": {
       "canonical_url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026",
       "content_hash": "6d243c7d6e52",
@@ -1626,5 +1650,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-24T19:27:31.741729+00:00"
+  "updated_at": "2026-12-25T19:14:46.765196+00:00"
 }

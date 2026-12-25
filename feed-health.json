@@ -8,7 +8,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-24T19:27:31.741729+00:00",
+      "last_success_at": "2026-12-25T19:14:46.765196+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -20,7 +20,7 @@
       "items_fetched": 2,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-24T19:27:31.741729+00:00",
+      "last_success_at": "2026-12-25T19:14:46.765196+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -32,7 +32,7 @@
       "items_fetched": 26,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-24T19:27:31.741729+00:00",
+      "last_success_at": "2026-12-25T19:14:46.765196+00:00",
       "stage1_survivors": 1,
       "stage2_staged": 0
     },
@@ -44,7 +44,7 @@
       "items_fetched": 3,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-24T19:27:31.741729+00:00",
+      "last_success_at": "2026-12-25T19:14:46.765196+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -62,13 +62,13 @@
     },
     "github-copilot-changelog": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 12,
+      "enforce_items_fetched": 13,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 23,
+      "items_fetched": 24,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-24T19:27:31.741729+00:00",
+      "last_success_at": "2026-12-25T19:14:46.765196+00:00",
       "stage1_survivors": 2,
       "stage2_staged": 0
     },
@@ -80,19 +80,19 @@
       "items_fetched": 5,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-24T19:27:31.741729+00:00",
+      "last_success_at": "2026-12-25T19:14:46.765196+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
     "hn-agentic": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 20,
+      "enforce_items_fetched": 21,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 39,
+      "items_fetched": 40,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-24T19:27:31.741729+00:00",
+      "last_success_at": "2026-12-25T19:14:46.765196+00:00",
       "stage1_survivors": 8,
       "stage2_staged": 0
     },
@@ -104,7 +104,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-24T19:27:31.741729+00:00",
+      "last_success_at": "2026-12-25T19:14:46.765196+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -116,7 +116,7 @@
       "items_fetched": 0,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-24T19:27:31.741729+00:00",
+      "last_success_at": "2026-12-25T19:14:46.765196+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -128,7 +128,7 @@
       "items_fetched": 29,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-24T19:27:31.741729+00:00",
+      "last_success_at": "2026-12-25T19:14:46.765196+00:00",
       "stage1_survivors": 0,
       "stage2_staged": 0
     },
@@ -140,19 +140,19 @@
       "items_fetched": 29,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-24T19:27:31.741729+00:00",
+      "last_success_at": "2026-12-25T19:14:46.765196+00:00",
       "stage1_survivors": 1,
       "stage2_staged": 0
     },
     "simon-willison": {
       "consecutive_fetch_errors": 0,
-      "enforce_items_fetched": 15,
+      "enforce_items_fetched": 16,
       "human_closed_rejected": 0,
       "human_merged": 0,
-      "items_fetched": 44,
+      "items_fetched": 45,
       "last_error": "",
       "last_merged_at": "",
-      "last_success_at": "2026-12-24T19:27:31.741729+00:00",
+      "last_success_at": "2026-12-25T19:14:46.765196+00:00",
       "stage1_survivors": 1,
       "stage2_staged": 0
     }
@@ -204,5 +204,5 @@
       "source_class": "one_off_artifact"
     }
   },
-  "updated_at": "2026-12-24T19:27:31.741729+00:00"
+  "updated_at": "2026-12-25T19:14:46.765196+00:00"
 }
