@@ -496,6 +496,14 @@
       "title_hash": "701f237dd5ae",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "581a940e6abd": {
+      "canonical_url": "https://ytimesy.com/blog/bash-only",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-26T17:57:44.228374+00:00",
+      "title_hash": "35cc8dca75cb",
+      "verdict": "ALREADY_COVERED"
+    },
     "5b7bf61dc2b7": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
       "content_hash": "dca6baa8b08f",
@@ -1650,5 +1658,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-25T19:14:46.765196+00:00"
+  "updated_at": "2026-12-26T17:57:44.228374+00:00"
 }
