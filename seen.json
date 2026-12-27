@@ -488,6 +488,14 @@
       "title_hash": "1514b855468d",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "57aa2403c8e7": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/27/hn-51072289",
+      "content_hash": "315c9ecdeac8",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-27T18:24:26.150774+00:00",
+      "title_hash": "65391ac8d3fb",
+      "verdict": "ALREADY_COVERED"
+    },
     "57e7781a892d": {
       "canonical_url": "https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available",
       "content_hash": "b770273f966a",
@@ -1496,6 +1504,14 @@
       "title_hash": "0902342b9553",
       "verdict": "BOOTSTRAP_SEEDED"
     },
+    "e47576676425": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings",
+      "content_hash": "d250ac3a0b4b",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-27T18:24:26.150774+00:00",
+      "title_hash": "9de028eb978d",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "e58a3ce1f17a": {
       "canonical_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.325",
       "content_hash": "6b75904a5991",
@@ -1658,5 +1674,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-26T17:57:44.228374+00:00"
+  "updated_at": "2026-12-27T18:24:26.150774+00:00"
 }
