@@ -72,6 +72,14 @@
       "title_hash": "f1a66b40f507",
       "verdict": "MODEL_RELEASE_FLUFF"
     },
+    "0e554cc8b641": {
+      "canonical_url": "https://fastapi.tiangolo.com/tutorial/mcp",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-28T23:16:42.074199+00:00",
+      "title_hash": "89abd4eea444",
+      "verdict": "ALREADY_COVERED"
+    },
     "0e9fb0eb84f1": {
       "canonical_url": "https://deepmind.google/blog/introducing-alphaproof-code",
       "content_hash": "",
@@ -1674,5 +1682,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-27T18:24:26.150774+00:00"
+  "updated_at": "2026-12-28T23:16:42.074199+00:00"
 }
