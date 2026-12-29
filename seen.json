@@ -1256,6 +1256,14 @@
       "title_hash": "eca9f50c9c33",
       "verdict": "NO_WORKFLOW_DELTA"
     },
+    "b43fb694a889": {
+      "canonical_url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective",
+      "content_hash": "3f7ff0bee4cd",
+      "feed_id": "simon-willison",
+      "first_seen_at": "2026-12-29T20:40:49.058764+00:00",
+      "title_hash": "815d9e0a15ac",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "b60e189355bb": {
       "canonical_url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
       "content_hash": "93404bf61b0f",
@@ -1682,5 +1690,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-28T23:16:42.074199+00:00"
+  "updated_at": "2026-12-29T20:40:49.058764+00:00"
 }
