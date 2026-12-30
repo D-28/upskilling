@@ -72,6 +72,14 @@
       "title_hash": "f1a66b40f507",
       "verdict": "MODEL_RELEASE_FLUFF"
     },
+    "0c33e5b94be3": {
+      "canonical_url": "https://github.com/xraymemory/shrooms.md",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-30T20:08:10.576083+00:00",
+      "title_hash": "5e74905031bf",
+      "verdict": "MARKETING_REBRAND"
+    },
     "0e554cc8b641": {
       "canonical_url": "https://fastapi.tiangolo.com/tutorial/mcp",
       "content_hash": "",
@@ -574,6 +582,14 @@
       "feed_id": "simon-willison",
       "first_seen_at": "2026-11-25T22:16:45.346467+00:00",
       "title_hash": "837e66144e57",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
+    "5f58fa730940": {
+      "canonical_url": "https://news.ycombinator.com/item?id=51109767",
+      "content_hash": "7b9fba24d294",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-30T20:08:10.576083+00:00",
+      "title_hash": "1f333ef233cd",
       "verdict": "NO_WORKFLOW_DELTA"
     },
     "5fdd743e62a3": {
@@ -1690,5 +1706,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-29T20:40:49.058764+00:00"
+  "updated_at": "2026-12-30T20:08:10.576083+00:00"
 }
