@@ -1464,6 +1464,14 @@
       "title_hash": "b2d3231d0a28",
       "verdict": "MARKETING_REBRAND"
     },
+    "d59d8da9730c": {
+      "canonical_url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "content_hash": "",
+      "feed_id": "hn-agentic",
+      "first_seen_at": "2026-12-31T20:27:57.488825+00:00",
+      "title_hash": "dc29aa090424",
+      "verdict": "NO_WORKFLOW_DELTA"
+    },
     "d7fc64141297": {
       "canonical_url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
       "content_hash": "",
@@ -1706,5 +1714,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:08:10.576083+00:00"
+  "updated_at": "2026-12-31T20:27:57.488825+00:00"
 }
