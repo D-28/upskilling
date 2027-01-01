@@ -1,6 +1,6 @@
 # Radar Feed Health & Pruning Report
 
-- **Generated:** `2026-12-31T20:28:18.403224+00:00`
+- **Generated:** `2027-01-01T20:45:09.831103+00:00`
 - **Evaluation Window:** Last `90` days
 
 ## Per-Feed Telemetry
@@ -16,9 +16,9 @@
 | `google-deepmind-blog` | 5 | 0 | 0 | 0 | 0 | 0 |
 | `karpathy-bearblog` | 0 | 0 | 0 | 0 | 0 | 0 |
 | `karpathy-blog` | 0 | 0 | 0 | 0 | 0 | 0 |
-| `simon-willison` | 48 | 1 | 0 | 0 | 0 | 0 |
+| `simon-willison` | 49 | 2 | 0 | 0 | 0 | 0 |
 | `addy-osmani-elevate` | 0 | 0 | 0 | 0 | 0 | 0 |
-| `hn-agentic` | 45 | 8 | 2 | 0 | 0 | 0 |
+| `hn-agentic` | 47 | 8 | 2 | 0 | 0 | 0 |
 
 ## Prune Candidates (Review Manually)
 - None flagged.
